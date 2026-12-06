@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10152d">
+<title>KALOR RUSH — Petualangan Fisika SMA</title>
+<style>
+:root{--bg:#10152d;--panel:#1a2344;--panel2:#222e55;--ink:#f7f7ff;--muted:#b9c4e5;--cyan:#76e6ee;--gold:#ffd477;--pink:#ff8fb7;--line:#ffffff20}
+*{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+body{min-height:100dvh;background:radial-gradient(ellipse at 50% -10%,#354574,#11162f 58%,#080d1d)}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+#app{width:min(100%,760px);min-height:100dvh;margin:auto;position:relative;overflow:hidden;background:linear-gradient(160deg,#182448,#11162f 55%,#11172e);box-shadow:0 0 70px #0006}
+.screen{min-height:100dvh;width:100%;padding:clamp(16px,4vw,28px);display:flex;flex-direction:column;align-items:center;gap:13px;overflow-y:auto}
+.hidden{display:none!important}.brand{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--cyan);text-align:center}
+.logo{font-size:clamp(46px,11vw,76px);line-height:.9;letter-spacing:-3.5px;font-weight:1000;text-align:center;margin:4px 0 8px;background:linear-gradient(115deg,#ffffff 5%,#8beaf0 34%,#ffd477 66%,#ff79ae 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 18px #0008)}
+.subtitle{max-width:580px;color:var(--muted);text-align:center;font-size:14px;line-height:1.55;margin:0}
+.hero{font-size:54px;filter:drop-shadow(0 10px 16px #0005);margin:3px 0}
+.panel{width:100%;background:linear-gradient(145deg,#222e55ee,#151e3bee);border:1px solid #ffffff20;border-radius:22px;padding:16px;box-shadow:0 15px 35px #0003}
+label,.eyebrow{display:block;color:var(--gold);font-weight:950;font-size:11px;letter-spacing:1.2px;margin:9px 0 7px}
+input[type=text],input[type=number]{width:100%;padding:13px 14px;border-radius:13px;background:#0d1530;color:white;border:1px solid #6575a5;font-size:16px;outline:none}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #76e6ee22}
+.btn{width:100%;max-width:460px;border:0;border-radius:15px;padding:14px 18px;font-weight:950;color:#14203d;background:linear-gradient(100deg,#79e9ed,#b7f3e1);box-shadow:0 8px 20px #0003}
+.btn.gold{background:linear-gradient(100deg,#ffd477,#ffb66d)}.btn.pink{background:linear-gradient(100deg,#ff9bbb,#ffc1d2)}.btn.ghost{background:#ffffff10;color:var(--ink);border:1px solid #ffffff28;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.character{position:relative;min-width:0;border:1px solid #ffffff24;border-radius:18px;padding:9px 7px 11px;background:linear-gradient(145deg,#29365f,#151d3b);color:white;display:flex;align-items:center;flex-direction:column;gap:3px;transition:.18s}
+.character.selected,.arena.selected{border:2px solid var(--gold);box-shadow:0 0 0 3px #ffd47722,0 10px 22px #0004;transform:translateY(-2px)}
+.avatar-art{width:100%;height:116px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:13px;background:radial-gradient(circle at 50% 30%,#ffffff22,transparent 65%)}
+.avatar-art svg{height:120px;width:100%;max-width:130px;filter:drop-shadow(0 9px 6px #0005)}
+.character b{font-size:14px}.character small{font-size:10px;color:#cbd4ef}
+.wardrobe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{padding:10px 9px;border-radius:12px;border:1px solid #ffffff28;background:#111a37;color:white;font-size:12px;font-weight:800}
+.choice.selected{border-color:var(--cyan);background:#76e6ee20;color:#bafaff}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:29px;height:29px;border-radius:50%;border:3px solid #ffffff55;background:var(--c)}.swatch.selected{outline:3px solid var(--gold);outline-offset:2px}
+.arena{border:1px solid #ffffff24;border-radius:15px;background:#151f3d;color:white;padding:12px 9px;text-align:left;display:flex;gap:9px;align-items:center;min-height:72px}
+.arena .ico{font-size:28px}.arena b{font-size:12px;display:block}.arena small{color:var(--muted);font-size:10px;display:block;margin-top:3px;line-height:1.3}
+.credit{font-size:11px;color:#c2cbe5;text-align:center;line-height:1.7}.credit b{color:white}
+.menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;width:100%;max-width:520px}.menu-actions .btn{font-size:12px;padding:13px 9px}
+.content-card{width:100%;background:linear-gradient(155deg,#1d2a50,#151f3b);border:1px solid #ffffff20;border-radius:18px;padding:clamp(16px,4vw,22px);line-height:1.72;color:#e7edff;text-align:left}.content-card h3{color:var(--cyan);font-size:17px;line-height:1.35;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid #ffffff1c}.content-card p{margin:10px 0 13px;text-align:left;line-height:1.78;color:#e8edff}.content-card li{margin:8px 0 8px 2px;padding-left:3px;line-height:1.65}.content-card ul,.content-card ol{padding-left:22px;margin:10px 0 15px}.content-card .formula-box{margin:14px 0;padding:12px 14px;border-radius:13px;background:#0c1732;border:1px solid #76e6ee35;color:#fff;font-family:ui-monospace,Consolas,monospace;line-height:1.8;white-space:pre-line}.content-card .context-box{margin-top:12px;padding:12px 14px;border-left:3px solid var(--gold);border-radius:8px;background:#ffffff09;font-size:13px;line-height:1.7}
+.topline{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}.topline h2{font-size:20px;margin:0}.back{border:1px solid #ffffff35;background:#ffffff10;color:white;border-radius:12px;padding:9px 12px}
+.progress{width:100%;height:8px;background:#ffffff1b;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0}
+.answer{display:block;width:100%;text-align:left;border:1px solid #ffffff28;background:#111a37;color:white;border-radius:13px;padding:12px;margin:8px 0;line-height:1.45}
+.answer:active{transform:scale(.99)}.feedback{border-radius:13px;background:#ffffff10;padding:13px;margin-top:12px;line-height:1.55;font-size:13px}
+#game-screen{padding:0;min-height:100dvh;overflow:hidden;position:relative;background:#0d1832}
+#gameCanvas{width:100%;height:100dvh;display:block;touch-action:none} #threeCanvas{display:none!important} #gameCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:1;pointer-events:auto;z-index:2} #game-screen .hud,#game-screen .chasebar,#game-screen .game-tools,#game-screen .swipe-tip{z-index:5} #game-screen .modal{z-index:12}
+.hud{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.hudbox{background:#0a1129d9;border:1px solid #ffffff2a;border-radius:12px;padding:7px 10px;font-size:11px;font-weight:900;backdrop-filter:blur(8px)}
+.hudbox strong{color:var(--gold);font-size:14px}
+.chasebar{position:absolute;top:55px;left:12px;right:12px;height:7px;border-radius:9px;background:#ffffff30;z-index:5;overflow:hidden}
+.chasebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf70,#ff648b)}
+.game-tools{position:absolute;top:74px;right:12px;z-index:6;display:flex;gap:7px}
+.iconbtn{border:1px solid #ffffff55;background:#101a38d9;color:white;border-radius:12px;padding:8px 10px;font-weight:900}
+.swipe-tip{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:12px;right:12px;text-align:center;color:#ffffffc9;font-size:11px;text-shadow:0 2px 6px #000;pointer-events:none}
+.modal{position:absolute;z-index:12;inset:0;background:#071020d9;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(9px)}
+.modalbox{width:min(100%,520px);max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#26345f,#141d3a);border:1px solid #ffffff38;border-radius:22px;padding:19px;box-shadow:0 20px 70px #0009}
+.modalbox h2{font-size:19px;color:var(--gold);margin:0 0 8px}.modalbox p{line-height:1.5;font-size:14px}.modalbox .answer{font-size:13px}
+.toast{position:absolute;z-index:8;top:100px;left:50%;transform:translateX(-50%);background:#0a1228ed;border:1px solid #ffffff45;padding:9px 14px;border-radius:20px;font-size:12px;font-weight:900;white-space:nowrap}
+@media(min-width:760px){#gameCanvas{height:min(100dvh,900px);max-width:760px;margin:auto}.hud{max-width:730px;left:50%;right:auto;width:calc(100% - 24px);transform:translateX(-50%)}}
+@media(max-width:380px){.screen{padding:13px}.avatar-art{height:98px}.character{padding:7px 5px}.menu-actions{gap:6px}.menu-actions .btn{font-size:11px}}
+.visual-slot{display:flex;align-items:center;gap:13px;min-height:112px;margin:14px 0;padding:14px;border:1px dashed #7be7ee77;border-radius:16px;background:linear-gradient(135deg,#193454aa,#28345aaa)}.visual-slot-icon{width:62px;height:62px;flex:none;border-radius:14px;display:grid;place-items:center;background:#76e6ee18;font-size:30px}.visual-slot p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5} .swipe-tip{z-index:6!important}
+.lesson-card{scroll-margin-top:12px}
+.objective-chip{margin:10px 0 14px;padding:11px 13px;border-left:3px solid var(--gold);border-radius:8px;background:#f2c96b12;color:#f5e9c8;font-size:13px;line-height:1.55}
+.objective-list{padding-left:22px;line-height:1.65}
+.topic-subhead{color:var(--gold);margin:15px 0 6px;font-size:13px}
+.formula-box pre{white-space:pre-wrap;font:inherit;margin:8px 0 0;color:#fff1c6}
+.visual-details{margin:14px 0;padding:12px 14px;border:1px solid #76dbe477;border-radius:14px;background:linear-gradient(135deg,#193454aa,#28345aaa)}
+.visual-details summary{cursor:pointer;font-weight:750;color:#a9f0f1;list-style-position:inside}
+.visual-art{width:100%;overflow-x:auto;margin-top:10px;padding:7px;border-radius:10px;background:#10243c}
+.visual-art svg{display:block;width:100%;min-width:300px;height:auto;max-height:180px}
+.visual-caption{margin:7px 0 0;color:var(--muted);font-size:12px}
+.worked-inline{margin:16px 0;padding:13px;border:1px solid #f0c76a66;border-radius:14px;background:#2b2a354d}
+.worked-inline h4{margin:0 0 12px;color:#ffd77b;font-size:15px}
+.worked-problem{padding:12px 0;border-top:1px solid #ffffff20;line-height:1.6}
+.worked-problem:first-of-type{border-top:0}
+.worked-problem p{margin:7px 0}
+.worked-problem ol{padding-left:22px;margin:8px 0}
+.worked-answer{padding:9px 11px;border-radius:8px;background:#7ce1b018;color:#c9ffe5}
+
+#game-screen{background:#74bfd0}
+#gameCanvas{background:transparent}
+
+.equation-stack{display:grid;gap:7px;margin-top:10px}
+.equation-row{font-family:Cambria,Georgia,serif;font-size:clamp(16px,2.5vw,19px);font-weight:650;letter-spacing:.2px;color:#fff4d5;padding:7px 12px;border-left:3px solid var(--gold);background:#101f34a8;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+.worked-answer-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.worked-answer-row input{flex:1;min-width:145px}
+.worked-check{font-size:12px;padding:11px}
+.worked-feedback{padding:9px 11px;border-radius:8px;background:#163c43;margin-top:9px;color:#e8fff8}
+.worked-solution{margin-top:10px;padding:12px;border-radius:10px;background:#111f34;border:1px solid #f0c76a55}
+.worked-solution h5{margin:0 0 8px;color:var(--gold);font-size:14px}
+.worked-solution ol{padding-left:22px;line-height:1.65}
+.practice-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.pack-choice{display:flex;flex-direction:column;gap:8px;text-align:left;min-height:120px;padding:14px;border:1px solid #70d9e788;border-radius:14px;background:linear-gradient(145deg,#244b67,#182b47);color:#fff;cursor:pointer}
+.pack-choice b{font-size:17px;color:#ffe09a}
+.pack-choice span{font-size:12px;line-height:1.45;color:#e2f0f7}
+.pack-choice:active{transform:scale(.98)}
+@media(max-width:600px){.practice-packs{grid-template-columns:1fr}.pack-choice{min-height:82px}}
+
+#setup .brand{letter-spacing:2.2px;color:#9be8ef}
+#setup .hero{font-size:48px;margin:5px auto 0;filter:drop-shadow(0 8px 14px #0005)}
+#setup .panel{background:linear-gradient(145deg,#172e4aee,#102238ee);border:1px solid #8de5ec44;box-shadow:0 16px 40px #07101f66}
+#setup input{width:100%;min-height:46px;margin:6px 0 14px;padding:12px 14px;border-radius:12px;border:1px solid #9be8ef55;background:#091b30;color:#fff;font:inherit;outline:none}
+#setup input:focus{border-color:#9be8ef;box-shadow:0 0 0 3px #9be8ef22}
+#setup .grid{gap:10px}
+#setup .character{background:linear-gradient(150deg,#24445d,#14263e);border:1px solid #ffffff25;border-radius:15px}
+#setup .character.selected{border:2px solid #ffe08a;box-shadow:0 0 0 3px #ffe08a22}
+#setup .wardrobe .choice{border-radius:12px;background:#172f49;border:1px solid #8de5ec44;color:#fff;padding:10px}
+#setup .wardrobe .choice.selected{border-color:#ffe08a;background:#3b3b4a}
+#setup .swatch{width:31px;height:31px;border:2px solid #fff8;border-radius:50%}
+#setup #enter{max-width:520px;margin:16px auto 0;display:block}
+#arenaSelect{max-width:720px;margin:auto}
+#arenaSelect .arena-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#arenaSelect .arena{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border-radius:15px;background:linear-gradient(145deg,#1d3b56,#12243d);border:1px solid #9be8ef44;color:#fff;min-height:78px}
+#arenaSelect .arena.selected{border:2px solid #ffe08a;background:linear-gradient(145deg,#3c5262,#23334d);box-shadow:0 0 0 3px #ffe08a20}
+#arenaSelect .arena .ico{font-size:30px}
+#arenaSelect .arena small{display:block;color:#c8dbe8;font-size:11px;line-height:1.35;margin-top:4px}
+#arenaSelect .arena-preview{display:flex;align-items:center;gap:14px;margin:14px 0;background:linear-gradient(130deg,#183b55,#182742);border:1px solid #9be8ef55}
+.arena-preview-icon{font-size:44px;min-width:58px;text-align:center}
+#arenaSelect .arena-preview p{margin:5px 0;color:#e0edf5}
+#arenaSelect #launchAdventure{max-width:520px;margin:0 auto}
+@media(max-width:500px){#arenaSelect .arena-grid{grid-template-columns:1fr}#setup .character{min-width:0}}
+
+#arenaSelect{min-height:100dvh;box-sizing:border-box;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+#arenaSelect .arena{touch-action:manipulation;cursor:pointer}
+#arenaSelect #launchAdventure{min-height:54px;touch-action:manipulation;cursor:pointer}
+
+.author-card{margin:14px auto 9px;padding:12px 14px;border:1px solid #ffffff30;border-radius:16px;background:linear-gradient(120deg,#172d4b,#273d65);display:flex;flex-direction:column;gap:5px;max-width:390px}
+.author-card span{font-size:10px;letter-spacing:1.6px;color:#a9dce8;font-weight:900}
+.author-card b{color:#fff;font-size:14px}
+.teacher-note{margin-top:8px;padding:10px 12px;border-radius:12px;background:#111c36aa;border:1px solid #ffffff22}
+.teacher-report{margin:14px 0;padding:14px;border-radius:18px;background:linear-gradient(145deg,#162a4a,#202d50);border:1px solid #f4d17b88;box-shadow:0 8px 28px #0004}
+.report-heading{font-weight:950;letter-spacing:.7px;color:#ffdf8b;font-size:14px}
+.teacher-report small{display:block;color:#c7d4ed;font-size:11px;line-height:1.45;margin-top:8px}
+.teacher-report #endSummary{padding:10px;background:#ffffff0c;border-radius:12px}
+</style>
+</head>
+<body><main id="app">
+<section id="setup" class="screen">
+<div class="brand">PHYSICS RUNNER • LEARN • PLAY • MASTER</div><div class="hero">🌡️🔥❄️</div>
+<h1 class="logo">KALOR<br><span style="font-size:.76em;letter-spacing:1px">RUSH</span></h1>
+<p class="subtitle">Taklukkan lintasan energi, jawab tantangan fisika, dan buktikan pemahamanmu tentang suhu serta kalor.</p>
+<div class="panel">
+<label for="username">NAMA SISWA</label><input id="username" type="text" maxlength="30" placeholder="Masukkan nama lengkap siswa" autocomplete="name" required><label for="studentClass">KELAS</label><input id="studentClass" type="text" maxlength="20" placeholder="Contoh: XI IPA 1" required>
+<label>PILIH KARAKTER</label><div class="grid" id="characters"></div>
+<label>RUANG GANTI • OUTFIT TERTUTUP</label><div class="wardrobe" id="outfits"></div>
+<label>AKSESORI</label><div class="wardrobe" id="accessories"></div>
+<label>WARNA OUTFIT</label><div class="swatches" id="colors"></div>
+
+</div>
+<button class="btn" id="enter" type="button">SIMPAN PROFIL & LANJUT →</button>
+<div class="credit">Dikembangkan oleh<br><b>Amelia • Nikita • Nafisah</b></div>
+</section>
+
+<section id="menu" class="screen hidden">
+<div class="brand">PETUALANGAN FISIKA SMA</div><div class="hero" id="menuHero">🌡️</div><h1 class="logo">KALOR<br><span style="font-size:.76em;letter-spacing:1px">RUSH</span></h1>
+<p class="subtitle" id="welcome"></p><div class="panel" style="text-align:center"><b id="playerInfo"></b><p class="subtitle" id="loadoutInfo"></p></div>
+<div class="menu-actions">
+<button class="btn" id="play" type="button">▶ MULAI BERLARI</button><button class="btn gold" id="materials" type="button">📚 MATERI KALOR</button>
+<button class="btn pink" id="practice">🧠 LATIHAN • KUMPULKAN KOIN</button>
+</div>
+<button class="btn gold" id="remedial" disabled>🔒 TANTANGAN REMEDIAL • 15 KOIN</button><p class="subtitle" id="coinWallet">Koin latihan: 0</p><p class="subtitle">Nilai akhir setelah remedial: (skor awal + skor remedial) ÷ 2.</p><button class="btn ghost" id="edit">👕 GANTI KARAKTER / OUTFIT</button>
+<button class="btn ghost" id="musicToggle">♫ MUSIK: AKTIF</button>
+<div class="credit"><div class="author-card"><span>DIKEMBANGKAN OLEH</span><b>Amelia • Nikita • Nafisah</b></div><div class="teacher-note">📊 Rekap hasil permainan tersedia dalam kotak laporan dan dapat diunduh untuk dikirim kepada guru. Data tidak terkirim otomatis; 15 koin membuka remedial. Nilai akhir dihitung dari rata-rata skor percobaan awal dan remedial.</div><br>Kontrol HP: usap kiri/kanan untuk pindah jalur, usap ke atas untuk melompat, usap ke bawah untuk merunduk.<br>Laptop: tombol ← → ↑ ↓ atau A/D/W/S.</div>
+</section>
+
+
+<section id="arenaSelect" class="screen hidden">
+ <div class="topline"><h2>🌡️ Pilih Dunia Petualangan</h2><button class="back" id="backToMenu">Kembali</button></div>
+ <p class="subtitle">Pilih suasana lintasan. Rintangan, warna lingkungan, dan dekorasi akan menyesuaikan tema suhu dan kalor yang kamu pilih.</p>
+ <div class="grid arena-grid" id="arenas"></div>
+ <div class="panel arena-preview" id="arenaPreview"><b>Belum memilih arena</b><p>Pilih salah satu dunia untuk melihat keterangannya.</p></div>
+ <button class="btn" id="launchAdventure" type="button" disabled>🚀 MULAI PETUALANGAN</button>
+</section>
+
+<section id="materialsScreen" class="screen hidden"><div class="topline"><h2>📚 Materi Kalor SMA</h2><button class="back" data-home>Tutup</button></div><div id="materialsList" style="width:100%;display:grid;gap:10px"></div></section>
+
+<section id="practiceScreen" class="screen hidden"><div class="topline"><h2>🧠 Latihan Penguatan</h2><button class="back" data-home>Tutup</button></div><div class="progress"><i id="practiceProgress"></i></div><div class="content-card" id="practiceCard"></div></section>
+
+<section id="game-screen" class="hidden">
+<canvas id="gameCanvas" width="480" height="850"></canvas><canvas id="threeCanvas" aria-label="Lintasan 3D KALOR RUSH"></canvas>
+<div class="hud"><div class="hudbox">⏱ <strong id="time">120</strong>s</div><div class="hudbox">⭐ <strong id="score">0</strong></div><div class="hudbox">❤️ <strong id="lives">5</strong><small style="opacity:.75"> / 5</small></div><div class="hudbox">🪙 <strong id="coins">0</strong></div></div>
+<div class="chasebar"><i id="chaseFill"></i></div>
+<div class="game-tools"><button class="iconbtn" id="musicGame">♫</button><button class="iconbtn" id="pause">Ⅱ</button></div>
+<div class="swipe-tip">USAP ← → PINDAH JALUR • USAP ↑ LOMPAT • USAP ↓ MERUNDUK</div>
+<div class="toast hidden" id="toast"></div>
+<div class="modal hidden" id="quizModal"><div class="modalbox" id="quizBox"></div></div>
+<div class="modal hidden" id="pauseModal"><div class="modalbox"><h2>Permainan dijeda</h2><p>Siap melanjutkan petualangan kalor?</p><button class="btn" id="resume">LANJUTKAN</button><button class="btn ghost" id="quit">KELUAR KE MENU</button></div></div>
+<div class="modal hidden" id="endModal"><div class="modalbox"><h2 id="endTitle">Petualangan selesai!</h2><div class="teacher-report"><div class="report-heading">📋 REKAP HASIL SISWA</div><p id="endSummary"></p><button class="btn" id="exportResult">🔒 UNDUH REKAP UNTUK GURU (CSV)</button><small>Data rekap ditampilkan tanpa kolom edit. Simpan berkas ini dan kirimkan kepada guru.</small></div><div id="gameReview"></div><button class="btn" id="again">MAIN LAGI</button><button class="btn ghost" id="homeFromEnd">MENU UTAMA</button></div></div>
+</section>
+</main>
+
+<script>
+const lessons=[
+{title:'Konsep Suhu dan Kalor',body:'Suhu menyatakan derajat panas atau dingin suatu benda dan berkaitan dengan energi kinetik rata-rata partikel. Kalor adalah energi yang berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah karena adanya perbedaan suhu. Kalor bukan zat yang tersimpan, melainkan energi yang berpindah.',points:['Satuan SI suhu adalah kelvin (K), sedangkan satuan kalor adalah joule (J). Kalori (cal) juga sering digunakan; 1 kalori ≈ 4,2 joule.','Kesetimbangan termal tercapai ketika dua benda yang saling berkontak memiliki suhu sama sehingga tidak ada aliran kalor netto.','Termometer bekerja berdasarkan perubahan sifat fisis zat akibat perubahan suhu, misalnya pemuaian volume atau perubahan hambatan listrik.','Konversi skala suhu: K = °C + 273; °F = (9/5)°C + 32; °Ré = (4/5)°C.'],formula:'Q = energi kalor (J)\n1 cal ≈ 4,2 J\nT(K) = T(°C) + 273',example:'Air bersuhu 30°C setara dengan 303 K. Jika kalor sebesar 420 J berpindah ke air, energi yang diterima air adalah 420 J; kenaikan suhunya bergantung pada massa dan kalor jenis air.'},
+{title:'Pemuaian Zat Padat, Cair, dan Gas',body:'Sebagian besar zat memuai ketika dipanaskan karena jarak rata-rata antarpartikelnya bertambah. Pemuaian perlu diperhitungkan dalam perancangan rel kereta, jembatan, kabel listrik, dan peralatan rumah tangga.',points:['Pemuaian panjang terjadi pada benda yang ukuran panjangnya dominan. ΔL = αL₀ΔT.','Pemuaian luas: ΔA = βA₀ΔT, dengan β kira-kira 2α untuk bahan isotropik. Pemuaian volume: ΔV = γV₀ΔT, dengan γ kira-kira 3α.','Zat cair memuai secara volume. Pada pemuaian semu, pemuaian wadah juga diperhitungkan.','Gas mengalami perubahan volume atau tekanan ketika dipanaskan, bergantung pada kondisi proses dan wadah. Air memiliki sifat anomali: massa jenis maksimum sekitar 4°C.'],formula:'ΔL = α L₀ ΔT\nΔA = β A₀ ΔT\nΔV = γ V₀ ΔT\nL = L₀ + ΔL',example:'Rel baja panjang awal 10 m memiliki koefisien muai panjang 1,2×10⁻⁵/°C. Jika suhu naik 50°C, pertambahan panjang ΔL=(1,2×10⁻⁵)(10)(50)=0,006 m atau 6 mm.'},
+{title:'Kalor Jenis dan Kapasitas Kalor',body:'Ketika suatu benda menerima kalor, suhunya dapat meningkat tanpa berubah wujud. Besarnya kenaikan suhu bergantung pada massa, jenis bahan, dan kalor yang diterima. Kalor jenis menunjukkan banyaknya kalor untuk menaikkan suhu satu kilogram zat sebesar satu kelvin.',points:['Kalor jenis (c) adalah karakteristik bahan dengan satuan J kg⁻¹ K⁻¹. Air memiliki kalor jenis relatif besar, sekitar 4.200 J kg⁻¹ °C⁻¹.','Kapasitas kalor (C) adalah kalor yang dibutuhkan untuk menaikkan suhu seluruh benda sebesar 1 K; C=mc.','Kalor yang diterima bernilai positif, sedangkan kalor yang dilepas bernilai negatif jika menggunakan konvensi tanda tersebut.','Dalam perhitungan, samakan satuan massa, suhu, dan energi sebelum memasukkan angka ke rumus.'],formula:'Q = m c ΔT\nC = Q/ΔT = m c\nΔT = Takhir − Tawal',example:'Sebanyak 0,5 kg air dipanaskan dari 25°C menjadi 45°C. Q=mcΔT=0,5×4.200×20=42.000 J.'},
+{title:'Perubahan Wujud dan Kalor Laten',body:'Kalor yang diberikan pada zat tidak selalu menaikkan suhu. Ketika zat berubah wujud, kalor digunakan untuk mengubah susunan dan interaksi antarpartikel. Selama perubahan wujud zat murni pada tekanan tetap, suhu idealnya tetap.',points:['Mencair: padat menjadi cair; membeku: cair menjadi padat. Kalor laten lebur dan beku memiliki besar yang sama untuk zat yang sama.','Menguap: cair menjadi gas; mengembun: gas menjadi cair. Penguapan dapat terjadi di permukaan pada berbagai suhu, sedangkan mendidih terjadi di seluruh bagian cairan pada titik didih.','Menyublim: padat menjadi gas; deposisi/mengkristal: gas menjadi padat.','Kalor laten jenis (L) adalah kalor per satuan massa untuk perubahan wujud tanpa perubahan suhu.'],formula:'Q = m L\nL = Q/m\nSaat perubahan wujud: ΔT = 0',example:'Es 0,2 kg pada 0°C dilebur seluruhnya. Jika kalor lebur es 334.000 J/kg, kalor yang diperlukan Q=mL=0,2×334.000=66.800 J.'},
+{title:'Asas Black dan Kalorimetri',body:'Pada sistem terisolasi, kalor yang dilepas benda bersuhu lebih tinggi sama dengan kalor yang diterima benda bersuhu lebih rendah hingga tercapai suhu akhir kesetimbangan. Prinsip ini dikenal sebagai Asas Black dan menjadi dasar kalorimetri.',points:['Persamaan dasar: jumlah kalor yang dilepas sama dengan jumlah kalor yang diterima.','Jika tidak terjadi perubahan wujud, gunakan Q=mc(Takhir−Tawal) untuk setiap benda.','Jika terjadi perubahan wujud, hitung kalor tiap tahap secara terpisah: pemanasan, perubahan wujud, lalu pemanasan atau pendinginan berikutnya.','Kalorimeter ideal dianggap tidak menyerap kalor; kalorimeter nyata memiliki kapasitas kalor yang perlu diperhitungkan.'],formula:'ΣQ = 0\nQlepas = Qterima\nQ = m c ΔT atau Q = m L',example:'Air 0,2 kg bersuhu 80°C dicampur dengan 0,3 kg air bersuhu 20°C. Dengan mengabaikan kalor wadah dan kalor hilang, suhu akhir Tf=(0,2×80+0,3×20)/(0,2+0,3)=44°C.'},
+{title:'Perpindahan Kalor: Konduksi',body:'Konduksi adalah perpindahan energi kalor melalui suatu bahan tanpa perpindahan makroskopis partikel bahan secara keseluruhan. Pada logam, elektron bebas membantu menghantarkan energi sehingga logam umumnya konduktor yang baik.',points:['Laju konduksi dipengaruhi konduktivitas termal bahan, luas penampang, perbedaan suhu, dan panjang bahan.','Konduktor memiliki konduktivitas termal tinggi, contohnya tembaga dan aluminium. Isolator memiliki konduktivitas rendah, contohnya kayu, plastik, dan wol.','Dinding berlapis dapat dianalisis menggunakan hambatan termal tiap lapisan.','Contoh sehari-hari: gagang panci dibuat dari bahan isolator agar panas tidak mudah merambat ke tangan.'],formula:'Q/t = k A (T₁ − T₂) / L\nQ = (k A ΔT / L) t',example:'Batang dengan k=200 W/mK, luas 0,01 m², panjang 0,5 m, dan beda suhu 20 K menghantarkan kalor per sekon sebesar (200×0,01×20)/0,5=80 W.'},
+{title:'Perpindahan Kalor: Konveksi',body:'Konveksi adalah perpindahan kalor yang disertai perpindahan massa fluida (cairan atau gas). Fluida yang dipanaskan umumnya memuai, massa jenisnya berkurang, lalu bergerak naik; fluida yang lebih dingin bergerak menggantikannya.',points:['Konveksi alami terjadi karena perbedaan massa jenis akibat perbedaan suhu, misalnya sirkulasi udara dalam ruangan.','Konveksi paksa dibantu alat seperti kipas, pompa, atau blower.','Laju perpindahan kalor konveksi dipengaruhi koefisien konveksi, luas permukaan, dan beda suhu permukaan dengan fluida.','Contoh: angin darat dan angin laut, air yang mendidih, serta sistem pendingin mesin.'],formula:'Q/t = h A (Tpermukaan − Tfluida)\nQ = h A ΔT t',example:'Permukaan seluas 0,4 m² bersuhu 60°C berada dalam udara 30°C. Jika h=10 W/m²K, laju kalor konveksi =10×0,4×30=120 W.'},
+{title:'Perpindahan Kalor: Radiasi',body:'Radiasi adalah perpindahan energi melalui gelombang elektromagnetik dan tidak memerlukan medium. Karena itu, energi Matahari dapat sampai ke Bumi melalui ruang hampa.',points:['Semua benda bersuhu di atas 0 K memancarkan radiasi termal.','Laju radiasi dipengaruhi emisivitas permukaan, luas permukaan, suhu mutlak, dan suhu lingkungan.','Permukaan gelap dan kusam umumnya merupakan pemancar sekaligus penyerap radiasi yang lebih baik dibanding permukaan terang mengilap.','Contoh: panas Matahari, rasa hangat di dekat api unggun, dan termos yang mengurangi perpindahan kalor melalui radiasi.'],formula:'P = ε σ A T⁴\nPnet = ε σ A (T⁴ − Tlingkungan⁴)\nσ = 5,67×10⁻⁸ W m⁻² K⁻⁴',example:'Untuk radiasi termal, suhu harus dinyatakan dalam kelvin. Jangan memasukkan suhu Celsius langsung ke persamaan Stefan–Boltzmann.'},
+{title:'Penerapan Kalor dalam Kehidupan',body:'Konsep kalor digunakan dalam teknologi rumah tangga, industri, transportasi, bangunan, dan lingkungan. Perancangan yang baik dapat mengatur aliran kalor agar pemanasan atau pendinginan berlangsung efektif dan hemat energi.',points:['Termos mengurangi konduksi dan konveksi dengan ruang hampa serta mengurangi radiasi menggunakan permukaan mengilap.','Panci logam menghantarkan kalor dengan baik, sedangkan gagangnya dibuat dari bahan isolator.','Kulkas memindahkan kalor dari ruang dingin ke lingkungan dengan bantuan kerja kompresor; kalor tidak “dihilangkan”.','Atap, ventilasi, pakaian, dan bahan bangunan dirancang untuk mengendalikan pertukaran kalor dengan lingkungan.'],formula:'Efisiensi pemanasan = energi berguna / energi masuk × 100%\nEnergi listrik: E = P t',example:'Pemanas 400 W bekerja selama 5 menit. Energi listrik yang digunakan E=Pt=400×300=120.000 J atau 120 kJ.'}
+];
+const practiceQuestions=[
+{type:'mc',level:'C2 • Memahami',q:'Dua benda bersuhu berbeda disentuhkan. Setelah beberapa saat, suhu keduanya sama. Pernyataan tepat adalah ...',o:['Kalor berpindah dari dingin ke panas','Keduanya mencapai kesetimbangan termal','Suhu selalu sebanding dengan massa'],a:1,e:'Kesetimbangan termal tercapai ketika suhu kedua benda sama sehingga tidak ada perpindahan kalor netto.'},
+{type:'short',level:'C3 • Menerapkan',q:'Air 0,25 kg dipanaskan dari 28°C menjadi 48°C. Jika c=4.200 J/kg°C, hitung kalor yang diserap (J).',answer:21000,tolerance:1,unit:'J',e:'Q=mcΔT=0,25×4.200×20=21.000 J.'},
+{type:'mc',level:'C3 • Menerapkan',q:'Batang aluminium panjang 2 m, α=2,4×10⁻⁵ °C⁻¹. Jika suhu naik 50°C, pertambahan panjangnya ...',o:['0,24 mm','2,4 mm','24 mm'],a:1,e:'ΔL=αL₀ΔT=2,4×10⁻⁵×2×50=0,0024 m=2,4 mm.'},
+{type:'short',level:'C3 • Menerapkan',q:'Es 0,10 kg pada 0°C dilebur seluruhnya. Jika L=334.000 J/kg, hitung kalor yang diperlukan (J).',answer:33400,tolerance:1,unit:'J',e:'Q=mL=0,10×334.000=33.400 J.'},
+{type:'mc',level:'C4 • Menganalisis',q:'Dua logam bermassa sama menerima kalor sama. Suhu A naik 20°C, B naik 10°C. Kesimpulan ...',o:['Kalor jenis A dua kali B','Kalor jenis B dua kali A','Kalor jenis keduanya sama'],a:1,e:'Dari Q=mcΔT, untuk Q dan m sama, c berbanding terbalik dengan ΔT. Jadi cB=2cA.'},
+{type:'short',level:'C4 • Menganalisis',q:'Air 0,20 kg bersuhu 80°C dicampur air 0,30 kg bersuhu 20°C. Abaikan kalor hilang. Tentukan suhu akhir (°C).',answer:44,tolerance:.2,unit:'°C',e:'Asas Black: 0,20(80−Tf)=0,30(Tf−20). Hasilnya Tf=44°C.'},
+{type:'mc',level:'C4 • Menganalisis',q:'Dinding rumah diberi lapisan isolator lebih tebal. Dengan beda suhu dan luas tetap, laju konduksi kalor ...',o:['Meningkat','Menurun','Tetap'],a:1,e:'P=kAΔT/L. Jika ketebalan L meningkat, laju perpindahan kalor menurun.'},
+{type:'short',level:'C3 • Menerapkan',q:'Pemanas 600 W digunakan selama 2,5 menit. Hitung energi listriknya (J).',answer:90000,tolerance:1,unit:'J',e:'t=150 s. E=Pt=600×150=90.000 J.'},
+{type:'mc',level:'C4 • Menganalisis',q:'Saat air mendidih, suhu tetap meski pemanasan diteruskan. Energi masuk digunakan untuk ...',o:['Menaikkan suhu air','Mengubah cair menjadi gas','Menurunkan energi dalam'],a:1,e:'Kalor menjadi kalor laten penguapan untuk mengubah wujud, bukan menaikkan suhu.'},
+{type:'short',level:'C5 • Mengevaluasi',q:'Termos menggunakan ruang hampa, dinding mengilap, dan tutup rapat. Berapa mekanisme perpindahan kalor utama yang ditekan? Jawab 1, 2, atau 3.',answer:3,tolerance:0,unit:'mekanisme',e:'Ruang hampa menghambat konduksi dan konveksi, permukaan mengilap mengurangi radiasi. Jadi tiga mekanisme ditekan.'}
+];
+
+const practiceQuestionPacks = {
+  1: practiceQuestions,
+  2: [
+    {type:'mc',level:'C2 • Memahami',q:'Termometer menunjukkan 35°C. Nilai tersebut pada skala Kelvin adalah ...',o:['238 K','308 K','335 K'],a:1,e:'T(K)=T(°C)+273=35+273=308 K.'},
+    {type:'short',level:'C3 • Menerapkan',q:'Benda bermassa 0,5 kg menerima kalor 6.000 J. Jika kalor jenisnya 600 J/kg°C, berapa kenaikan suhunya (°C)?',answer:20,tolerance:.1,unit:'°C',e:'ΔT=Q/(mc)=6.000/(0,5×600)=20°C.'},
+    {type:'mc',level:'C3 • Menerapkan',q:'Batang tembaga memuai ketika dipanaskan. Besaran yang menentukan pertambahan panjang adalah ...',o:['α, L₀, dan ΔT','massa dan volume saja','tekanan udara saja'],a:0,e:'Pemuaian panjang mengikuti ΔL=αL₀ΔT.'},
+    {type:'short',level:'C3 • Menerapkan',q:'Benda bermassa 0,2 kg melebur dengan kalor lebur 250.000 J/kg. Hitung kalor yang diperlukan (J).',answer:50000,tolerance:1,unit:'J',e:'Q=mL=0,2×250.000=50.000 J.'},
+    {type:'mc',level:'C4 • Menganalisis',q:'Saat dua benda bersuhu berbeda disentuhkan, arah perpindahan kalor netto adalah ...',o:['Dari suhu rendah ke tinggi','Dari suhu tinggi ke rendah','Tidak ada perpindahan'],a:1,e:'Kalor secara spontan berpindah dari suhu lebih tinggi ke suhu lebih rendah.'},
+    {type:'short',level:'C4 • Menganalisis',q:'Air 100 g bersuhu 90°C dicampur air 100 g bersuhu 30°C. Abaikan kehilangan kalor. Tentukan suhu akhir (°C).',answer:60,tolerance:.1,unit:'°C',e:'Karena massa dan kalor jenis sama, Tf=(90+30)/2=60°C.'},
+    {type:'mc',level:'C4 • Menganalisis',q:'Gagang panci dibuat dari bahan isolator agar ...',o:['Kalor cepat mengalir ke tangan','Perpindahan kalor ke tangan diperlambat','Suhu air tidak pernah berubah'],a:1,e:'Isolator memiliki konduktivitas termal rendah sehingga memperlambat konduksi.'},
+    {type:'short',level:'C3 • Menerapkan',q:'Pemanas 450 W bekerja selama 120 sekon. Berapa energi listrik yang digunakan (J)?',answer:54000,tolerance:1,unit:'J',e:'E=Pt=450×120=54.000 J.'},
+    {type:'mc',level:'C4 • Menganalisis',q:'Angin laut pada siang hari terjadi terutama karena ...',o:['Konveksi akibat perbedaan pemanasan darat dan laut','Konduksi di ruang hampa','Radiasi dari dasar laut'],a:0,e:'Darat lebih cepat panas, udara di atasnya naik, lalu udara lebih sejuk dari laut bergerak menggantikan.'},
+    {type:'short',level:'C5 • Mengevaluasi',q:'Sebuah dinding memiliki k=0,5 W/mK, luas 4 m², tebal 0,1 m, dan beda suhu 10 K. Hitung laju konduksi (W).',answer:200,tolerance:1,unit:'W',e:'P=kAΔT/L=(0,5×4×10)/0,1=200 W.'}
+  ],
+  3: [
+    {type:'mc',level:'C2 • Memahami',q:'Suhu 68°F setara dengan ... °C.',o:['10°C','20°C','30°C'],a:1,e:'°C=5/9(°F−32)=5/9(68−32)=20°C.'},
+    {type:'short',level:'C3 • Menerapkan',q:'Rel sepanjang 15 m memiliki α=1,0×10⁻⁵/°C. Jika suhu naik 40°C, hitung pertambahan panjang (mm).',answer:6,tolerance:.05,unit:'mm',e:'ΔL=αL₀ΔT=1,0×10⁻⁵×15×40=0,006 m=6 mm.'},
+    {type:'mc',level:'C3 • Menerapkan',q:'Jika massa benda dan perubahan suhu tetap, kalor yang dibutuhkan akan semakin besar apabila ...',o:['Kalor jenis bahan lebih besar','Kalor jenis bahan lebih kecil','Massa menjadi nol'],a:0,e:'Q=mcΔT. Untuk m dan ΔT tetap, Q sebanding dengan c.'},
+    {type:'short',level:'C3 • Menerapkan',q:'Es 0,25 kg melebur pada 0°C. Jika L=334.000 J/kg, hitung kalor lebur (J).',answer:83500,tolerance:1,unit:'J',e:'Q=mL=0,25×334.000=83.500 J.'},
+    {type:'mc',level:'C4 • Menganalisis',q:'Pada proses melebur, suhu zat murni tetap karena kalor digunakan untuk ...',o:['Mempercepat kenaikan suhu','Mengubah susunan/ikatan antarpartikel','Mengurangi massa zat'],a:1,e:'Kalor laten digunakan untuk perubahan wujud, bukan menaikkan suhu.'},
+    {type:'short',level:'C4 • Menganalisis',q:'Air 0,4 kg pada 70°C dicampur dengan 0,6 kg air pada 20°C. Tentukan suhu akhir (°C).',answer:40,tolerance:.1,unit:'°C',e:'Asas Black: 0,4(70−Tf)=0,6(Tf−20), sehingga Tf=40°C.'},
+    {type:'mc',level:'C4 • Menganalisis',q:'Pakaian berwarna gelap terasa lebih panas di bawah Matahari karena ...',o:['Menyerap radiasi lebih banyak','Tidak mengalami konduksi','Menghilangkan semua kalor'],a:0,e:'Permukaan gelap umumnya menyerap radiasi lebih besar daripada permukaan terang.'},
+    {type:'short',level:'C3 • Menerapkan',q:'Pemanas 250 W digunakan selama 5 menit. Hitung energi (J).',answer:75000,tolerance:1,unit:'J',e:'t=300 s, E=Pt=250×300=75.000 J.'},
+    {type:'mc',level:'C4 • Menganalisis',q:'Perpindahan kalor melalui aliran zat cair atau gas disebut ...',o:['Konduksi','Konveksi','Radiasi'],a:1,e:'Konveksi terjadi bersama gerakan massa fluida.'},
+    {type:'short',level:'C5 • Mengevaluasi',q:'Benda bersuhu 100°C memancarkan kalor. Jika suhu lingkungan 30°C, berapa beda suhu dalam kelvin (K)?',answer:70,tolerance:.1,unit:'K',e:'ΔT=100−30=70°C; beda suhu 70°C sama dengan 70 K.'}
+  ]
+};
+let selectedPracticePack = 0;
+
+const worked=[
+{title:'Contoh 1 — Menghitung Kalor untuk Menaikkan Suhu',q:'Sebanyak 0,4 kg air dipanaskan dari 25°C menjadi 75°C. Jika kalor jenis air 4.200 J/kg°C, berapa kalor yang diperlukan?',steps:['Diketahui: m=0,4 kg; c=4.200 J/kg°C; ΔT=75−25=50°C.','Gunakan persamaan Q=mcΔT.','Q=0,4×4.200×50=84.000 J.'],answer:'Kalor yang diperlukan adalah 84.000 J atau 84 kJ.'},
+{title:'Contoh 2 — Pemuaian Panjang',q:'Rel baja panjangnya 12 m pada suhu 20°C. Berapa pertambahan panjang jika suhu naik menjadi 60°C? Koefisien muai baja 1,2×10⁻⁵/°C.',steps:['Diketahui: L₀=12 m; α=1,2×10⁻⁵/°C; ΔT=60−20=40°C.','Gunakan ΔL=αL₀ΔT.','ΔL=1,2×10⁻⁵×12×40=0,00576 m=5,76 mm.'],answer:'Rel bertambah panjang 5,76 mm.'},
+{title:'Contoh 3 — Kalor Laten Lebur',q:'Es bermassa 150 gram pada 0°C dilebur seluruhnya. Jika kalor lebur es 334.000 J/kg, berapa kalor yang dibutuhkan?',steps:['Ubah massa: 150 gram=0,15 kg.','Karena hanya melebur pada titik lebur, gunakan Q=mL.','Q=0,15×334.000=50.100 J.'],answer:'Kalor yang dibutuhkan adalah 50.100 J.'},
+{title:'Contoh 4 — Asas Black',q:'Air 200 gram bersuhu 80°C dicampur dengan 300 gram air bersuhu 20°C. Abaikan kalor wadah dan kalor yang hilang. Tentukan suhu akhir.',steps:['Karena zatnya sama, kalor jenis saling menghilangkan.','Kalor lepas = kalor terima: 200(80−Tf)=300(Tf−20).','16.000−200Tf=300Tf−6.000; 22.000=500Tf; Tf=44°C.'],answer:'Suhu akhir campuran adalah 44°C.'},
+{title:'Contoh 5 — Laju Konduksi',q:'Dinding memiliki konduktivitas termal 0,8 W/mK, luas 10 m², tebal 0,2 m, dan beda suhu 15 K. Berapa laju kalor yang melewati dinding?',steps:['Diketahui: k=0,8 W/mK; A=10 m²; L=0,2 m; ΔT=15 K.','Gunakan laju konduksi P=Q/t=kAΔT/L.','P=(0,8×10×15)/0,2=600 W.'],answer:'Laju perpindahan kalor melalui dinding adalah 600 W.'},
+{title:'Contoh 6 — Energi Pemanas',q:'Elemen pemanas 300 W digunakan selama 4 menit. Berapa energi listrik yang digunakan?',steps:['Diketahui: P=300 W dan t=4 menit=240 sekon.','Gunakan E=Pt.','E=300×240=72.000 J=72 kJ.'],answer:'Energi listrik yang digunakan adalah 72.000 J atau 72 kJ.'}
+];
+const workedByLesson = {
+  1: [worked[1]], // Pemuaian
+  2: [worked[0]], // Q = mcΔT
+  3: [worked[2]], // Q = mL
+  4: [worked[3]], // Asas Black
+  5: [worked[4]], // Konduksi
+  8: [worked[5]]  // Energi listrik dalam penerapan kalor
+};
+const workedNumericAnswers = [84000, 5.76, 50100, 44, 600, 72000];
+const workedTolerances = [1, 0.02, 1, 0.1, 1, 1];
+
+const lessonObjectives = [
+  'Peserta didik mampu membedakan suhu dan kalor, menjelaskan kesetimbangan termal, serta mengonversi skala suhu.',
+  'Peserta didik mampu menjelaskan pemuaian zat dan menghitung perubahan panjang, luas, atau volume akibat perubahan suhu.',
+  'Peserta didik mampu menjelaskan kalor jenis dan kapasitas kalor serta menghitung kalor menggunakan Q = mcΔT.',
+  'Peserta didik mampu menjelaskan perubahan wujud dan menghitung kalor laten menggunakan Q = mL.',
+  'Peserta didik mampu menerapkan Asas Black untuk menentukan suhu akhir atau besaran kalor dalam pencampuran.',
+  'Peserta didik mampu menjelaskan konduksi dan menghitung laju perpindahan kalor pada bahan padat.',
+  'Peserta didik mampu membedakan konveksi alami dan paksa serta menjelaskan perpindahan kalor pada fluida.',
+  'Peserta didik mampu menjelaskan radiasi termal dan mengidentifikasi faktor yang memengaruhi laju radiasi.',
+  'Peserta didik mampu menganalisis penerapan konsep kalor dalam teknologi dan kehidupan sehari-hari.'
+];
+
+const lessonVisuals = [
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Perbandingan suhu dua benda dan arah perpindahan kalor"><rect x="18" y="30" width="130" height="75" rx="14" fill="#ef704e"/><text x="83" y="62" text-anchor="middle" fill="white" font-size="16" font-weight="700">Benda panas</text><text x="83" y="84" text-anchor="middle" fill="white" font-size="13">80°C</text><path d="M165 68 H340" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/><path d="M326 53 L344 68 L326 83" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="252" y="48" text-anchor="middle" fill="#ffe7a3" font-size="14">kalor berpindah</text><rect x="365" y="30" width="135" height="75" rx="14" fill="#398ac5"/><text x="432" y="62" text-anchor="middle" fill="white" font-size="16" font-weight="700">Benda dingin</text><text x="432" y="84" text-anchor="middle" fill="white" font-size="13">25°C</text><text x="260" y="132" text-anchor="middle" fill="#dcecff" font-size="12">Kalor mengalir dari suhu lebih tinggi ke suhu lebih rendah</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Ilustrasi batang logam memuai saat dipanaskan"><rect x="50" y="60" width="170" height="22" rx="8" fill="#8ba9c9"/><rect x="50" y="60" width="210" height="22" rx="8" fill="#f5a34b" opacity=".85"/><path d="M50 48 V95 M260 48 V95" stroke="#f8f4e8" stroke-width="3"/><path d="M275 70 H430 M414 55 L432 70 L414 85" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/><text x="155" y="35" fill="#dcecff" font-size="14" text-anchor="middle">Panjang awal L₀</text><text x="365" y="48" fill="#ffe7a3" font-size="14" text-anchor="middle">ΔL bertambah</text><text x="260" y="130" fill="#dcecff" font-size="12" text-anchor="middle">Pemanasan → jarak rata-rata partikel bertambah → ukuran benda berubah</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Kalor menaikkan suhu air dalam wadah"><path d="M90 45 H220 L205 120 H105 Z" fill="#58a8d4" stroke="#d7f1ff" stroke-width="3"/><path d="M105 78 H207 L199 116 H113 Z" fill="#f0784e"/><path d="M125 28 Q115 15 130 5 M160 28 Q150 15 165 5 M195 28 Q185 15 200 5" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/><text x="155" y="140" text-anchor="middle" fill="#dcecff" font-size="12">Air menerima kalor</text><text x="350" y="52" fill="#ffe7a3" font-size="20" font-weight="700">Q = mcΔT</text><text x="350" y="80" fill="#dcecff" font-size="14">m = massa</text><text x="350" y="101" fill="#dcecff" font-size="14">c = kalor jenis</text><text x="350" y="122" fill="#dcecff" font-size="14">ΔT = perubahan suhu</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Perubahan wujud es menjadi air dengan kalor laten"><rect x="55" y="48" width="95" height="58" rx="10" fill="#8ee4f3"/><path d="M80 60 L110 94 M110 60 L80 94" stroke="#e8fbff" stroke-width="4"/><path d="M175 77 H315 M299 62 L317 77 L299 92" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M350 48 Q370 38 390 48 Q410 58 430 48 L430 106 H350Z" fill="#3b9ed0"/><text x="102" y="128" fill="#dcecff" font-size="13" text-anchor="middle">Es 0°C</text><text x="390" y="128" fill="#dcecff" font-size="13" text-anchor="middle">Air 0°C</text><text x="245" y="48" fill="#ffe7a3" font-size="13" text-anchor="middle">kalor masuk</text><text x="260" y="20" fill="#dcecff" font-size="12" text-anchor="middle">Suhu tetap selama perubahan wujud zat murni</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Pencampuran air panas dan dingin dalam Asas Black"><path d="M45 45 H150 L140 115 H55Z" fill="#ed7654"/><path d="M370 45 H475 L465 115 H380Z" fill="#55a9dc"/><path d="M170 78 H345 M329 62 L347 78 L329 94" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="98" y="72" fill="white" font-size="14" text-anchor="middle">80°C</text><text x="98" y="91" fill="white" font-size="12" text-anchor="middle">melepas kalor</text><text x="422" y="72" fill="white" font-size="14" text-anchor="middle">20°C</text><text x="422" y="91" fill="white" font-size="12" text-anchor="middle">menerima kalor</text><text x="260" y="130" fill="#ffe7a3" font-size="14" text-anchor="middle">Q lepas = Q terima</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Konduksi pada batang logam"><rect x="65" y="56" width="390" height="34" rx="12" fill="#91a9bf"/><rect x="65" y="56" width="125" height="34" rx="12" fill="#ef704e"/><path d="M205 73 H410 M394 58 L412 73 L394 88" stroke="#ffe08a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="125" y="38" fill="#ffd6c9" font-size="13" text-anchor="middle">ujung panas</text><text x="390" y="38" fill="#dcecff" font-size="13" text-anchor="middle">ujung dingin</text><text x="260" y="125" fill="#dcecff" font-size="13" text-anchor="middle">Energi merambat melalui bahan tanpa perpindahan massa secara keseluruhan</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Arus konveksi dalam fluida"><rect x="170" y="22" width="180" height="112" rx="12" fill="#397da4" opacity=".45" stroke="#aeeaff" stroke-width="2"/><path d="M225 112 C185 80 205 48 250 40 C285 32 300 57 280 77" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M280 77 L278 55 L299 69" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M295 45 C335 80 315 112 270 118" stroke="#72d5f3" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M270 118 L290 124 L281 103" stroke="#72d5f3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="260" y="145" fill="#dcecff" font-size="12" text-anchor="middle">Fluida panas naik, fluida lebih dingin turun</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Radiasi Matahari menuju Bumi"><circle cx="110" cy="73" r="35" fill="#ffbf54"/><g stroke="#ffdf8c" stroke-width="5" stroke-linecap="round"><path d="M110 18 V5 M110 141 V128 M55 73 H42 M178 73 H165 M71 34 L60 23 M149 122 L160 133 M71 112 L60 123 M149 24 L160 13"/></g><path d="M160 73 H390 M370 55 L392 73 L370 91" stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="73" r="28" fill="#4e9fd1"/><path d="M412 63 Q425 50 440 63 Q448 73 435 81 Q420 87 412 63" fill="#78c78b"/><text x="110" y="125" fill="#ffe7a3" font-size="13" text-anchor="middle">Matahari</text><text x="430" y="125" fill="#dcecff" font-size="13" text-anchor="middle">Bumi</text><text x="275" y="48" fill="#dcecff" font-size="12" text-anchor="middle">gelombang elektromagnetik</text></svg>`,
+  `<svg viewBox="0 0 520 150" role="img" aria-label="Contoh penerapan pengendalian kalor pada termos"><rect x="90" y="22" width="105" height="110" rx="25" fill="#8aa8bd" stroke="#dcecff" stroke-width="3"/><rect x="108" y="35" width="69" height="84" rx="18" fill="#2f6c94"/><rect x="119" y="45" width="47" height="64" rx="12" fill="#e68c55"/><path d="M105 18 H180" stroke="#dcecff" stroke-width="8" stroke-linecap="round"/><text x="245" y="48" fill="#ffe7a3" font-size="17" font-weight="700">Termos</text><text x="245" y="75" fill="#dcecff" font-size="13">• ruang hampa mengurangi konduksi/konveksi</text><text x="245" y="98" fill="#dcecff" font-size="13">• permukaan mengilap mengurangi radiasi</text></svg>`
+];
+
+function visualMarkup(index) {
+  const names = ['Arah perpindahan kalor','Pemuaian batang','Kalor dan perubahan suhu','Perubahan wujud','Asas Black','Konduksi','Arus konveksi','Radiasi termal','Penerapan konsep kalor'];
+  return `<details class="visual-details"><summary>🔎 Lihat visualisasi: ${names[index]}</summary><div class="visual-art">${lessonVisuals[index]}</div><p class="visual-caption">Amati arah panah dan hubungan antarbesaran pada ilustrasi ini.</p></details>`;
+}
+
+const $=id=>document.getElementById(id);
+const characterData=[
+ {id:'alya',name:'Alya',desc:'Cewek sporty • jaket pink',gender:'girl',hair:'#442536',skin:'#f2c2a3',base:'#f06e9b',pants:'#27365f',accent:'#ffe08a',style:'ponytail'},
+ {id:'raka',name:'Raka',desc:'Cowok hoodie • biru elektrik',gender:'boy',hair:'#20202c',skin:'#d9a17d',base:'#36bfd0',pants:'#263451',accent:'#ffcf70',style:'fluffy'},
+ {id:'naya',name:'Naya',desc:'Cewek cute • ungu pastel',gender:'girl',hair:'#74452f',skin:'#f4c9aa',base:'#a98af1',pants:'#34466e',accent:'#ff9fbe',style:'long'},
+ {id:'arka',name:'Arka',desc:'Cowok atletis • oranye',gender:'boy',hair:'#191b25',skin:'#c98765',base:'#ef873c',pants:'#203b62',accent:'#6ee4d0',style:'spiky'},
+ {id:'keira',name:'Keira',desc:'Cewek teknisi • mint',gender:'girl',hair:'#342631',skin:'#e8b18f',base:'#4eb99e',pants:'#314669',accent:'#ffe17a',style:'bob'}
+];
+const arenas=[
+ {name:'Lab Suhu',icon:'🌡️',desc:'Pengukuran suhu dan kesetimbangan termal',bg1:'#233d70',bg2:'#55a7b5',ground:'#274a65',accent:'#9df0ee'},
+ {name:'Pabrik Termal',icon:'🔥',desc:'Pemanasan, kalor jenis, dan pemuaian',bg1:'#602d37',bg2:'#e18a4d',ground:'#55333a',accent:'#ffc56e'},
+ {name:'Dunia Es',icon:'🧊',desc:'Perubahan wujud dan kalor laten',bg1:'#16406c',bg2:'#8bd5e8',ground:'#345d82',accent:'#d5fbff'},
+ {name:'Kalorimeter',icon:'⚖️',desc:'Pertukaran kalor dan Asas Black',bg1:'#29485c',bg2:'#82b9bd',ground:'#385b68',accent:'#ffe29a'},
+ {name:'Jalur Konduksi',icon:'🔩',desc:'Perpindahan kalor melalui zat padat',bg1:'#3e3945',bg2:'#bd8b65',ground:'#514858',accent:'#ffc17a'},
+ {name:'Ruang Konveksi',icon:'💨',desc:'Perpindahan kalor oleh aliran fluida',bg1:'#185064',bg2:'#77c6c4',ground:'#285d6d',accent:'#a4f3e0'},
+ {name:'Zona Radiasi',icon:'☀️',desc:'Perpindahan kalor melalui gelombang elektromagnetik',bg1:'#3d386b',bg2:'#d58a5b',ground:'#584565',accent:'#ffe18b'}
+];
+let username='Pemain',studentClass='',selectedChar='alya',outfit='sport',accessory='none',outfitColor=null,arenaIndex=0;
+let musicOn=true,audio=null,musicTimer=null,musicStep=0;
+let practiceIndex=0,practiceScore=0,practiceAnswered=false;
+// State remedial dan koin harus dideklarasikan sebelum tombol menu diaktifkan.
+// Nilai disimpan di browser agar tidak hilang saat halaman dimuat ulang.
+const REMEDIAL_COIN_REQUIREMENT = 15;
+let practiceCoins = 0;
+try { practiceCoins = Math.max(0, Number(localStorage.getItem('kalorRushPracticeCoins')) || 0); } catch(e) {}
+let initialGameScore = null, remedialGameScore = null, finalGameScore = null;
+let gameReview = [];
+let resultHistory=[];
+try{resultHistory=JSON.parse(localStorage.getItem('kalorRushResultHistory')||'[]');if(!Array.isArray(resultHistory))resultHistory=[];}catch(e){resultHistory=[];}
+function exportTeacherCSV(){
+ const rows=[['Nama','Kelas','Karakter','Arena','Mode','Skor','Soal dijawab','Benar','Salah','Koin','Nyawa tersisa','Tanggal']];
+ const records=resultHistory.length?resultHistory:[{name:username,character:selectedCharacter().name,arena:arenas[arenaIndex].name,mode:game.mode,score:Math.floor(game.score),answered:game.questionCount,correct:gameReview.filter(x=>x.ok).length,wrong:gameReview.filter(x=>!x.ok).length,coins:game.coins,lives:game.lives,date:new Date().toISOString()}];
+ records.forEach(r=>rows.push([r.name,r.class||'',r.character,r.arena,r.mode,r.score,r.answered,r.correct,r.wrong,r.coins,r.lives,new Date(r.date).toLocaleString('id-ID')]));
+ const csv='\\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=`KALOR_RUSH_REKAP_${Date.now()}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+let game={running:false,paused:false,last:0,time:600,score:0,coins:0,lives:3,chase:0,lane:1,x:240,jump:0,jumpV:0,slide:0,speed:8.2,road:0,spawn:0,elapsed:0,obstacles:[],gates:[],questionCount:0,items:[]};
+const canvas=$('gameCanvas'),ctx=canvas.getContext('2d'),W=480,H=850,lanes=[145,240,335];
+function show(id){['setup','menu','arenaSelect','materialsScreen','practiceScreen','game-screen'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+function avatarSVG(c){
+ const hair=c.hair,base=outfitColor||(outfit==='lab'?'#eaf7f4':outfit==='thermal'?'#e87d3b':outfit==='winter'?'#638dc5':c.base),skin=c.skin;
+ return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="g${c.id}" x2="0" y2="1"><stop stop-color="${base}"/><stop offset="1" stop-color="${c.accent}"/></linearGradient></defs>
+ <ellipse cx="60" cy="142" rx="28" ry="5" fill="#071126" opacity=".45"/>
+ <path d="M33 138Q31 91 43 82H77Q91 91 87 138Z" fill="url(#g${c.id})" stroke="#ffffff88" stroke-width="2"/>
+ <path d="M43 91L60 106 77 91" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+ <path d="M45 132l-7 13m37-13 7 13" stroke="${c.pants}" stroke-width="11" stroke-linecap="round"/>
+ <path d="M34 144h15m24 0h15" stroke="#f5f6ff" stroke-width="7" stroke-linecap="round"/>
+ <path d="M34 47Q24 6 61 8Q98 7 87 54L82 88H37Z" fill="${hair}"/>
+ <ellipse cx="60" cy="51" rx="25" ry="29" fill="${skin}"/>
+ <path d="${c.gender==='girl'?'M36 47Q29 8 62 10Q91 11 85 46Q69 28 53 33Q44 35 36 47':'M36 43Q31 12 60 10Q91 8 84 44Q70 25 55 28Q43 31 36 43'}" fill="${hair}"/>
+ ${c.style==='ponytail'?`<path d="M80 32Q112 24 101 76Q93 91 83 77Z" fill="${hair}"/>`:''}
+ ${c.style==='long'?`<path d="M38 40Q24 70 33 116L44 123 48 65M81 40Q98 72 87 116L76 123 72 65" fill="${hair}"/>`:''}
+ ${c.style==='spiky'?`<path d="M35 34L27 14 48 22 57 3 66 22 89 12 83 43Z" fill="${hair}"/>`:''}
+ ${c.style==='fluffy'?`<path d="M35 37Q22 15 46 13Q56 -1 67 14Q90 9 86 39Q68 26 56 31Z" fill="${hair}"/>`:''}
+ <path d="M45 50q6-5 11 0m9 0q6-5 11 0" fill="none" stroke="#382a3c" stroke-width="2.8" stroke-linecap="round"/>
+ <ellipse cx="51" cy="56" rx="2.8" ry="3.7" fill="#25253a"/><ellipse cx="70" cy="56" rx="2.8" ry="3.7" fill="#25253a"/>
+ <path d="M54 68q6 5 12 0" fill="none" stroke="#b55f73" stroke-width="2" stroke-linecap="round"/>
+ <circle cx="43" cy="65" r="4" fill="#ff9cad" opacity=".6"/><circle cx="77" cy="65" r="4" fill="#ff9cad" opacity=".6"/>
+ ${accessory==='cap'?`<path d="M39 27Q60 2 81 27L92 32Q60 39 29 32Z" fill="${c.accent}" stroke="#fff" stroke-width="2"/>`:''}
+ ${accessory==='beanie'?`<path d="M38 29Q39 5 60 5Q82 6 82 29Z" fill="${c.accent}"/><path d="M38 28H82" stroke="#fff" stroke-width="5"/>`:''}
+ ${accessory==='goggles'?`<rect x="38" y="47" width="18" height="12" rx="4" fill="#7ce8ef" stroke="#fff" stroke-width="2"/><rect x="64" y="47" width="18" height="12" rx="4" fill="#7ce8ef" stroke="#fff" stroke-width="2"/>`:''}
+ ${accessory==='headphones'?`<path d="M35 51Q32 18 60 18Q88 18 85 51" fill="none" stroke="#7ce8ef" stroke-width="6"/><rect x="31" y="44" width="9" height="20" rx="4" fill="#36bfd0"/><rect x="80" y="44" width="9" height="20" rx="4" fill="#36bfd0"/>`:''}
+ <path d="M48 87L60 99 72 87" fill="none" stroke="#ffffff" stroke-width="3"/>
+ ${c.gender==='girl'?`<path d="M33 37q-12-15-19-2 8 17 21 8" fill="${c.accent}"/><circle cx="23" cy="38" r="3" fill="#fff"/>`:''}
+ </svg>`;
+}
+function updateCoinWallet(){const wallet=$('coinWallet'),btn=$('remedial');if(wallet)wallet.textContent=`Koin latihan: ${practiceCoins} 🪙 • ${Math.max(0,REMEDIAL_COIN_REQUIREMENT-practiceCoins)} lagi untuk remedial`;if(btn){btn.disabled=practiceCoins<REMEDIAL_COIN_REQUIREMENT;btn.textContent=practiceCoins>=REMEDIAL_COIN_REQUIREMENT?'🔓 MULAI TANTANGAN REMEDIAL':'🔒 TANTANGAN REMEDIAL • 15 KOIN';}}
+function renderSetup(){
+ $('characters').innerHTML=characterData.map(c=>`<button class="character ${selectedChar===c.id?'selected':''}" data-char="${c.id}"><div class="avatar-art">${avatarSVG(c)}</div><b>${c.name}</b><small>${c.desc}</small></button>`).join('');
+ $('characters').querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{selectedChar=b.dataset.char;renderSetup()});
+ const outfits=[['sport','🏃 Sporty jacket'],['thermal','🔥 Jaket musim panas/termal'],['lab','🧪 Jas teknisi laboratorium'],['winter','❄️ Jaket musim dingin insulated']];
+ $('outfits').innerHTML=outfits.map(([id,t])=>`<button class="choice ${outfit===id?'selected':''}" data-outfit="${id}">${t}</button>`).join('');
+ $('outfits').querySelectorAll('[data-outfit]').forEach(b=>b.onclick=()=>{outfit=b.dataset.outfit;renderSetup()});
+ const hats=[['none','Tanpa aksesori'],['cap','🧢 Topi'],['beanie','🧶 Kupluk'],['goggles','🥽 Kacamata'],['headphones','🎧 Headset']];
+ $('accessories').innerHTML=hats.map(([id,t])=>`<button class="choice ${accessory===id?'selected':''}" data-acc="${id}">${t}</button>`).join('');
+ $('accessories').querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{accessory=b.dataset.acc;renderSetup()});
+ const colors=['#ff5b91','#31c2d0','#a77bff','#ff923d','#54bca0','#4e80d9','#f2d36b'];
+ $('colors').innerHTML=colors.map(c=>`<button class="swatch ${(outfitColor||'')===c?'selected':''}" style="--c:${c}" data-color="${c}" aria-label="Pilih warna"></button>`).join('');
+ $('colors').querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{outfitColor=b.dataset.color;renderSetup()});
+}
+function renderArenaSelect(){
+ $('arenas').innerHTML=arenas.map((a,i)=>`<button class="arena ${arenaIndex===i?'selected':''}" data-arena="${i}"><span class="ico">${a.icon}</span><span><b>${a.name}</b><small>${a.desc}</small></span></button>`).join('');
+ $('arenas').querySelectorAll('[data-arena]').forEach(b=>b.onclick=()=>{arenaIndex=+b.dataset.arena;renderArenaSelect()});
+ const a=arenas[arenaIndex];
+ $('arenaPreview').innerHTML=`<div class="arena-preview-icon">${a.icon}</div><div><b>${a.name}</b><p>${a.desc}</p><small>Warna, ornamen, dan jenis rintangan pada lintasan akan mengikuti dunia ini.</small></div>`;
+ $('launchAdventure').disabled=false;
+}
+function selectedCharacter(){return characterData.find(c=>c.id===selectedChar)||characterData[0]}
+function enterGameMenu(){
+ const name=$('username').value.trim(),klass=$('studentClass').value.trim();
+ if(!name){$('username').focus();$('username').setCustomValidity('Nama siswa wajib diisi.');$('username').reportValidity();return;}
+ if(!klass){$('studentClass').focus();$('studentClass').setCustomValidity('Kelas wajib diisi.');$('studentClass').reportValidity();return;}
+ $('username').setCustomValidity('');$('studentClass').setCustomValidity('');
+ username=name;studentClass=klass;updateCoinWallet();
+ const c=selectedCharacter();
+ $('welcome').textContent=`Selamat datang, ${username}! Pilih dunia suhu dan kalor, lalu bersiaplah berlari.`;
+ $('playerInfo').textContent=`${username} • ${studentClass} • ${c.name}`;
+ $('loadoutInfo').textContent=`Kostum: ${outfit.toUpperCase()} • Aksesori: ${accessory.toUpperCase()}`;
+ show('menu');musicOn=true;updateMusicButtons();
+}
+
+function renderLessons(){
+ const cp=`<article class="content-card"><h3>🎯 Capaian Pembelajaran (CP) • Fisika Fase F</h3><p><b>Elemen Pemahaman Fisika.</b> Peserta didik menganalisis konsep kalor dan termodinamika serta penerapannya untuk mengidentifikasi fenomena perubahan iklim.</p><p><b>Fokus modul.</b> KALOR RUSH membahas suhu dan kalor sebagai bagian dari cakupan kalor dan termodinamika.</p><h4 style="color:var(--gold);margin:16px 0 7px">Tujuan Pembelajaran</h4><ol class="objective-list"><li>Menjelaskan perbedaan suhu dan kalor serta kesetimbangan termal.</li><li>Menerapkan konversi skala suhu dan konsep pemuaian dalam permasalahan kontekstual.</li><li>Menganalisis hubungan kalor, massa, kalor jenis, perubahan suhu, dan perubahan wujud.</li><li>Menggunakan Asas Black untuk menganalisis pertukaran kalor.</li><li>Membedakan konduksi, konveksi, dan radiasi serta penerapannya.</li><li>Mengevaluasi pemanfaatan konsep kalor dalam teknologi dan kehidupan sehari-hari.</li></ol><div class="context-box"><b>Petunjuk belajar:</b> Pelajari uraian dan visualisasi, kerjakan contoh soal pada bagian yang tersedia, lalu buka pembahasan setelah mengisi jawaban.</div></article>`;
+ const topics=lessons.map((l,i)=>{
+   const examples=workedByLesson[i]||[];
+   const workedHtml=examples.length?`<section class="worked-inline"><h4>✏️ Contoh Soal — Kerjakan Dahulu</h4>${examples.map(w=>{
+     const wi=worked.indexOf(w);
+     return `<div class="worked-problem"><b>${w.title}</b><p>${w.q}</p><label for="workedAnswer${wi}">Jawaban kamu</label><div class="worked-answer-row"><input id="workedAnswer${wi}" type="number" step="any" inputmode="decimal" placeholder="Masukkan hasil perhitungan"><button class="btn worked-check" data-worked="${wi}">PERIKSA & BUKA PEMBAHASAN</button></div><div id="workedFeedback${wi}" class="worked-feedback hidden"></div><div id="workedSolution${wi}" class="worked-solution hidden"><h5>Langkah penyelesaian</h5><ol>${w.steps.map(x=>`<li>${x}</li>`).join('')}</ol><p class="worked-answer"><b>Hasil akhir:</b> ${w.answer}</p></div></div>`;
+   }).join('')}</section>`:'';
+   const formulaRows=l.formula.split(/\n/).map(x=>`<div class="equation-row">${x}</div>`).join('');
+   return `<article class="content-card lesson-card"><h3>${String(i+1).padStart(2,'0')} · ${l.title}</h3><div class="objective-chip"><b>Tujuan bahasan:</b> ${lessonObjectives[i]}</div><p>${l.body}</p><h4 class="topic-subhead">Pokok-pokok penting</h4><ul>${l.points.map(p=>`<li>${p}</li>`).join('')}</ul><div class="formula-box"><b>Persamaan penting</b><div class="equation-stack">${formulaRows}</div></div>${visualMarkup(i)}${workedHtml}<div class="context-box"><b>Contoh penerapan dalam kehidupan</b><br>${l.example}</div></article>`;
+ }).join('');
+ $('materialsList').innerHTML=cp+topics;
+ document.querySelectorAll('.worked-check').forEach(btn=>btn.onclick=()=>{
+   const wi=Number(btn.dataset.worked),field=$('workedAnswer'+wi),val=Number(field.value);
+   if(field.value.trim()===''||!Number.isFinite(val)){field.focus();return;}
+   const correct=Math.abs(val-workedNumericAnswers[wi])<=workedTolerances[wi];
+   const feedback=$('workedFeedback'+wi);feedback.classList.remove('hidden');feedback.innerHTML=`<b>${correct?'Jawaban kamu tepat!':'Jawaban belum tepat.'}</b> ${correct?'Bagus, cocokkan kembali satuan dan langkahnya.':'Perhatikan substitusi angka, operasi hitung, dan satuannya.'}`;
+   $('workedSolution'+wi).classList.remove('hidden');btn.disabled=true;field.disabled=true;
+ });
+}
+
+
+function openPractice(){selectedPracticePack=0;show('practiceScreen');renderPractice()}
+function renderPractice(){
+ if(!selectedPracticePack){
+   $('practiceProgress').style.width='0%';
+   $('practiceCard').innerHTML=`<h3>Pilih Paket Latihan</h3><p>Setiap paket berisi 10 soal dengan variasi konsep dan perhitungan yang berbeda. Pilih satu paket untuk mulai.</p><div class="practice-packs"><button class="pack-choice" data-pack="1"><b>PAKET 1</b><span>Dasar suhu, kalor, pemuaian, dan perpindahan kalor</span></button><button class="pack-choice" data-pack="2"><b>PAKET 2</b><span>Latihan penerapan dan analisis konsep</span></button><button class="pack-choice" data-pack="3"><b>PAKET 3</b><span>Latihan variasi perhitungan dan evaluasi</span></button></div><p class="context-box">Koin latihan tersimpan di perangkat ini: <b>${practiceCoins} 🪙</b>. Jawaban benar menghasilkan 2 koin.</p>`;
+   document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{selectedPracticePack=Number(b.dataset.pack);practiceQuestionsActive=practiceQuestionPacks[selectedPracticePack];practiceIndex=0;practiceScore=0;practiceAnswered=false;renderPractice()});
+   return;
+ }
+ const active=practiceQuestionsActive||practiceQuestionPacks[selectedPracticePack];
+ const q=active[practiceIndex];$('practiceProgress').style.width=`${practiceIndex/active.length*100}%`;
+ if(!q){
+   const earned=practiceScore*2;practiceCoins+=earned;try{localStorage.setItem('kalorRushPracticeCoins',String(practiceCoins));}catch(e){}updateCoinWallet();
+   $('practiceCard').innerHTML=`<h3>Latihan Paket ${selectedPracticePack} selesai! 🎉</h3><p>Skor latihan: <b>${practiceScore}/${active.length}</b></p><p>Koin yang diperoleh: <b>+${earned} 🪙</b></p><p>Total koin latihan: <b>${practiceCoins} 🪙</b></p><p>${practiceScore>=8?'Bagus! Penguasaan konsep kamu semakin kuat.':'Pelajari kembali pembahasan, lalu coba paket lain.'}</p><div class="context-box">Kumpulkan minimal ${REMEDIAL_COIN_REQUIREMENT} koin untuk membuka tantangan remedial. Paket latihan dapat dipilih kembali.</div><button class="btn" id="choosePack">PILIH PAKET LAIN</button>`;
+   $('choosePack').onclick=()=>{selectedPracticePack=0;renderPractice()};return;
+ }
+ const opts=q.type==='mc'?q.o.map((o,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join(''):`<label>Jawaban singkat (${q.unit})</label><input id="shortPractice" type="number" step="any" inputmode="decimal" placeholder="Masukkan nilai numerik"><button class="btn" id="submitShort">PERIKSA JAWABAN</button>`;
+ $('practiceCard').innerHTML=`<div class="eyebrow">PAKET ${selectedPracticePack} • SOAL ${practiceIndex+1} DARI ${active.length} • ${q.level}</div><h3>${q.type==='mc'?'Pilihan ganda':'Isian singkat'}</h3><p>${q.q}</p>${opts}<div id="practiceFeedback"></div><button class="btn ghost" id="backPacks" style="margin-top:12px">GANTI PAKET</button>`;
+ $('practiceCard').querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answerPractice(+b.dataset.answer));
+ if(q.type==='short')$('submitShort').onclick=()=>{const v=parseFloat($('shortPractice').value);if(Number.isFinite(v))answerPractice(v);else $('shortPractice').focus()};
+ $('backPacks').onclick=()=>{selectedPracticePack=0;renderPractice()};
+}
+let practiceQuestionsActive = null;
+function answerPractice(v){
+ if(practiceAnswered)return;practiceAnswered=true;const q=(practiceQuestionsActive||practiceQuestionPacks[selectedPracticePack])[practiceIndex];
+ const correct=q.type==='mc'?v===q.a:Math.abs(v-q.answer)<=q.tolerance;
+ if(correct)practiceScore++;
+ const f=$('practiceFeedback');f.className='feedback';f.innerHTML=`<b style="color:${correct?'#8ff0bf':'#ffadbd'}">${correct?'Benar!':'Belum tepat.'}</b><br><b>Pembahasan:</b> ${q.e}<br><small>Level kognitif: ${q.level}</small><button class="btn" id="nextQ" style="margin-top:12px">${practiceIndex===(practiceQuestionsActive||practiceQuestionPacks[selectedPracticePack]).length-1?'LIHAT HASIL':'SOAL BERIKUTNYA'}</button>`;
+ $('practiceCard').querySelectorAll('.answer').forEach(b=>b.disabled=true);
+ $('nextQ').onclick=()=>{practiceIndex++;practiceAnswered=false;renderPractice()};
+}
+function note(text){const t=$('toast');t.textContent=text;t.classList.remove('hidden');clearTimeout(note.timer);note.timer=setTimeout(()=>t.classList.add('hidden'),1300)}
+// Original, royalty-free synthesized loop. Audio starts only after the player's first interaction.
+function startMusic(){
+ if(!musicOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();stopMusic();
+ const melody=[392,494,587,494,440,523,659,523,392,494,587,659,587,494,440,392];
+ musicTimer=setInterval(()=>{if(!audio||(!game.running&&!document.getElementById('menu').classList.contains('hidden')))return;const now=audio.currentTime;const f=melody[musicStep++%melody.length];const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.035,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+.22);o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+.23);
+ if(musicStep%4===0){const b=audio.createOscillator(),bg=audio.createGain();b.type='sine';b.frequency.value=110;b.connect(bg);bg.gain.setValueAtTime(.0001,now);bg.gain.exponentialRampToValueAtTime(.018,now+.02);bg.gain.exponentialRampToValueAtTime(.0001,now+.14);bg.connect(audio.destination);b.start(now);b.stop(now+.15)}
+ },210);
+ }catch(e){console.warn('Audio tidak tersedia',e)}
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}
+function updateMusicButtons(){$('musicToggle').textContent=`♫ MUSIK: ${musicOn?'AKTIF':'NONAKTIF'}`;$('musicGame').textContent=musicOn?'♫ ON':'♫ OFF'}
+function toggleMusic(){musicOn=!musicOn;if(musicOn)startMusic();else stopMusic();updateMusicButtons()}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function gameQuestion(){
+ // Parameterized question generator: distinct from the fixed 10-question practice set.
+ const types=game.mode==='remedial'?['black','heat','radiation','latent','expansion','power','conduction']:['heat','latent','black','conduction','radiation','expansion','power'];
+ const t=types[(game.questionCount)%types.length]; game.questionCount++; const m=rand(2,8)/10,dt=rand(10,50),c=4200;
+ if(t==='heat'){let mass=m,delta=dt,ans=mass*c*delta;return {kind:'short',level:'C3 • Menerapkan',q:`Air bermassa ${mass.toFixed(1)} kg dipanaskan sehingga suhunya naik ${delta}°C. Jika c air = 4.200 J/kg°C, hitung kalor yang diserap (J).`,ans,tol:2,unit:'J',ex:`Q = mcΔT = ${mass.toFixed(1)} × 4.200 × ${delta} = ${ans.toLocaleString('id-ID')} J.`}}
+ if(t==='latent'){let mass=m,latent=334000,ans=mass*latent;return {kind:'short',level:'C3 • Menerapkan',q:`Es ${mass.toFixed(1)} kg pada 0°C melebur seluruhnya. Jika kalor lebur es 334.000 J/kg, berapa kalor yang dibutuhkan (J)?`,ans,tol:2,unit:'J',ex:`Q = mL = ${mass.toFixed(1)} × 334.000 = ${ans.toLocaleString('id-ID')} J.`}}
+ if(t==='black'){let hot=rand(60,90),cold=rand(20,30),ans=(hot+cold)/2;return {kind:'mc',level:'C4 • Menganalisis',q:`Dua sampel air bermassa dan kalor jenis sama dicampur dalam wadah terisolasi. Suhu awalnya ${hot}°C dan ${cold}°C. Suhu akhir yang paling masuk akal adalah ...`,opts:[`${cold}°C`,`${ans}°C`,`${hot+10}°C`],correct:1,ex:`Dengan massa dan kalor jenis sama, kalor yang dilepas air panas sama dengan kalor yang diterima air dingin. T akhir = (${hot}+${cold})/2 = ${ans}°C.`}}
+ if(t==='conduction'){let k=rand(80,220)/100,L=rand(1,4)/10,A=rand(2,6)/1000,dT=rand(20,60),ans=k*A*dT/L;return {kind:'short',level:'C3 • Menerapkan',q:`Batang memiliki k=${k.toFixed(2)} W/mK, luas penampang ${A*10000} cm², panjang ${L} m dan beda suhu ${dT} K. Hitung laju konduksi kalor (W).`,ans,tol:Math.max(.05,ans*.025),unit:'W',ex:`P = kAΔT/L = ${k.toFixed(2)} × ${A} × ${dT} / ${L} = ${ans.toFixed(2)} W.`}}
+ if(t==='radiation'){return game.mode==='remedial'?{kind:'mc',level:'C4 • Menganalisis',q:'Seseorang merasa hangat ketika berdiri beberapa meter dari api unggun, meskipun udara di antaranya tidak banyak bergerak. Mekanisme perpindahan kalor yang paling berperan adalah ...',opts:['Konduksi melalui tanah','Radiasi dari api','Konveksi paksa oleh angin'],correct:1,ex:'Api memancarkan gelombang elektromagnetik yang dapat membawa energi tanpa memerlukan kontak langsung; itulah radiasi.'}:{kind:'mc',level:'C4 • Menganalisis',q:'Mengapa panas Matahari dapat sampai ke Bumi melalui ruang hampa?',opts:['Karena terjadi konduksi pada udara','Karena radiasi tidak memerlukan medium','Karena konveksi bergerak sangat cepat'],correct:1,ex:'Radiasi merambat sebagai gelombang elektromagnetik sehingga tidak memerlukan medium.'}}
+ if(t==='expansion'){let alpha=1.2e-5,L=rand(2,10),delta=rand(20,80),ans=alpha*L*delta*1000;return {kind:'short',level:'C3 • Menerapkan',q:`Batang baja panjang ${L} m dipanaskan ${delta}°C. Jika α=1,2×10⁻⁵ °C⁻¹, hitung pertambahan panjang dalam mm.`,ans,tol:.02,unit:'mm',ex:`ΔL = αL₀ΔT = 1,2×10⁻⁵ × ${L} × ${delta} = ${ans.toFixed(3)} mm.`}}
+ let power=rand(3,10)*100,time=rand(2,8)*60,ans=power*time;return {kind:'short',level:'C3 • Menerapkan',q:`Pemanas listrik berdaya ${power} W bekerja selama ${time/60} menit. Hitung energi listrik yang berubah menjadi kalor (J).`,ans,tol:2,unit:'J',ex:`E = Pt = ${power} × ${time} = ${ans.toLocaleString('id-ID')} J.`}
+}
+function openGateQuestion(){
+ game.running=false;const q=gameQuestion();const box=$('quizBox');
+ let ui=q.kind==='mc'?q.opts.map((o,i)=>`<button class="answer" data-gate="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join(''):`<label>Jawaban singkat (${q.unit})</label><input id="gateInput" type="number" step="any" inputmode="decimal" placeholder="Masukkan hasil hitungan"><button class="btn" id="gateSubmit">KIRIM JAWABAN</button>`;
+ box.innerHTML=`<div class="eyebrow">${game.mode==='initial'?'PERCOBAAN AWAL':'TANTANGAN REMEDIAL'} • SOAL ${game.questionCount}/20 • ${q.level}</div><h2>Uji pemahamanmu!</h2><p>${q.q}</p>${ui}<div id="gateFeedback"></div>`;
+ if(q.kind==='mc')box.querySelectorAll('[data-gate]').forEach(b=>b.onclick=()=>gateAnswer(+b.dataset.gate,q));
+ else $('gateSubmit').onclick=()=>{let v=parseFloat($('gateInput').value);if(Number.isFinite(v))gateAnswer(v,q);else $('gateInput').focus()};
+ $('quizModal').classList.remove('hidden');
+}
+function gateAnswer(v,q){
+ const ok=q.kind==='mc'?v===q.correct:Math.abs(v-q.ans)<=q.tol;
+ if(ok){game.score+=150;note('Benar! +150 skor');}else{game.lives=Math.max(0,game.lives-1);note('Jawaban salah! −1 nyawa');}
+ gameReview.push({q:q.q,ok,ex:q.ex,level:q.level});
+ $('time').textContent=Math.ceil(game.time);$('score').textContent=game.score;$('lives').textContent=game.lives;
+ const f=$('gateFeedback');f.className='feedback';f.innerHTML=`<b style="color:${ok?'#8ff0bf':'#ffadbd'}">${ok?'JAWABAN BENAR':'JAWABAN SALAH'}</b><p>${ok?'Kamu mendapat 150 poin.':'Satu nyawa berkurang. Tetap fokus menghindari rintangan!'}</p><button class="btn" id="continueRun" style="margin-top:12px">LANJUT BERLARI</button>`;
+ $('quizBox').querySelectorAll('.answer,#gateSubmit').forEach(b=>b.disabled=true);
+ $('continueRun').onclick=()=>{$('quizModal').classList.add('hidden');game.gateTimer=0;if(game.lives<=0){endGame();return;}game.running=true;game.last=performance.now();if(game.questionCount>=20)endGame();else requestAnimationFrame(loop)};
+}
+
+// ===== TRUE 3D RUNNER (Three.js / WebGL) =====
+let threeRenderer=null,threeScene=null,threeCamera=null,threePlayer=null,threeRoadMarks=[],threeSideProps=[],threeDynamic=null,threeLimbs={},threeArenaIndex=-1,threeLastDynamic=0;
+function makeMat(color,roughness=.78,metalness=.02){return new THREE.MeshStandardMaterial({color,roughness,metalness});}
+function addBox(parent,w,h,d,mat,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+function addSphere(parent,r,mat,x=0,y=0,z=0,scale=null){const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat);m.position.set(x,y,z);if(scale)m.scale.set(...scale);m.castShadow=true;parent.add(m);return m;}
+function addCylinder(parent,rt,rb,h,mat,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,12),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
+function addCone(parent,r,h,mat,x=0,y=0,z=0){const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,8),mat);m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m;}
+
+function build3DRunner(){
+ const c=selectedCharacter(),root=new THREE.Group();
+ const coldArena=arenaIndex===2;
+ const coat=makeMat(coldArena?'#86c9e8':(arenaIndex===1||arenaIndex===4)?'#f08b4d':outfit==='lab'?'#eaf7f4':outfit==='thermal'?'#e87d3b':outfit==='winter'?'#638dc5':(outfitColor||c.base),.58,.04);
+ const hair=makeMat(c.hair,.72),skin=makeMat(c.skin,.82),pants=makeMat(c.pants,.7),shoe=makeMat('#f8fbff',.42,.12),accent=makeMat(c.accent,.48,.12);
+ const dark=makeMat('#25304a'),eye=makeMat('#20243b'),white=makeMat('#fffdf7'),blush=makeMat('#f28ca0');
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.39,.58,6,12),coat);torso.position.y=1.28;torso.castShadow=true;root.add(torso);
+ addSphere(root,.405,coat,0,1.03,0,[1.02,.72,.86]);
+ addBox(root,.34,.055,.035,accent,0,1.46,.36);addBox(root,.12,.32,.035,dark,0,1.24,.36);
+ if(coldArena){addSphere(root,.48,makeMat('#e9f8ff'),0,1.72,-.04,[1,.5,.75]);addBox(root,.82,.18,.48,makeMat('#dff5ff'),0,1.63,-.04);}
+ else if(arenaIndex===1||arenaIndex===4){addBox(root,.82,.12,.42,makeMat('#ffcf73'),0,1.62,0);}
+ // Oversized cute head; face points toward camera (+Z).
+ addSphere(root,.43,skin,0,2.12,.015,[.98,1.02,.82]);
+ addSphere(root,.445,hair,0,2.36,-.025,[1.02,.77,.88]);
+ addSphere(root,.14,hair,-.39,2.12,.01,[.75,1.45,.85]);addSphere(root,.14,hair,.39,2.12,.01,[.75,1.45,.85]);
+ if(c.style==='ponytail'||c.style==='long'){
+   const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.55,5,8),hair);tail.position.set(.36,1.83,-.28);tail.rotation.z=-.22;root.add(tail);addSphere(root,.085,accent,.33,2.13,-.22);
+ }else if(c.style==='spiky'){
+   for(let i=-1;i<=1;i++){const spike=new THREE.Mesh(new THREE.ConeGeometry(.13,.32,8),hair);spike.position.set(i*.2,2.68,-.01);spike.rotation.z=i*.32;root.add(spike);}
+ }else if(c.style==='fluffy'){
+   for(const [x,y,r] of [[-.25,2.57,.18],[0,2.65,.19],[.25,2.57,.18]])addSphere(root,r,hair,x,y,0);
+ }else addSphere(root,.18,hair,0,2.59,-.005,[1.35,.6,.9]);
+ const fringe=new THREE.Mesh(new THREE.SphereGeometry(.31,16,10,0,Math.PI,0,Math.PI*.55),hair);fringe.position.set(0,2.39,-.29);fringe.scale.set(1.15,.66,.55);root.add(fringe);
+ // Large glossy eyes, brows, smile and rosy cheeks.
+ addSphere(root,.055,white,-.155,2.16,-.365,[1,1.1,.35]);addSphere(root,.055,white,.155,2.16,-.365,[1,1.1,.35]);
+ addSphere(root,.032,eye,-.145,2.15,-.394,[.9,1.15,.45]);addSphere(root,.032,eye,.165,2.15,-.394,[.9,1.15,.45]);
+ addSphere(root,.012,white,-.155,2.17,-.412);addSphere(root,.012,white,.155,2.17,-.412);
+ const browMat=makeMat(c.hair);const bl=addBox(root,.13,.026,.025,browMat,-.16,2.27,-.36);bl.rotation.z=.12;const br=addBox(root,.13,.026,.025,browMat,.16,2.27,-.36);br.rotation.z=-.12;
+ addSphere(root,.032,skin,0,2.06,-.405,[1,.7,.45]);addSphere(root,.075,blush,-.29,2.04,-.31,[1,.55,.2]);addSphere(root,.075,blush,.29,2.04,-.31,[1,.55,.2]);
+ const smilePts=[];for(let i=0;i<=12;i++){const x=-.085+i*.17/12;smilePts.push(new THREE.Vector3(x,2.005+.045*(1-(x/.085)**2),-.397));}
+ root.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePts),16,.012,6,false),makeMat('#9d5264')));
+ if(accessory==='cap'||accessory==='none'){
+   const cap=new THREE.Mesh(new THREE.SphereGeometry(.46,20,12,0,Math.PI*2,0,Math.PI*.48),accent);cap.position.set(0,2.57,-.005);cap.scale.set(1.05,.68,.95);root.add(cap);
+   const brim=new THREE.Mesh(new THREE.SphereGeometry(.29,16,8,0,Math.PI,0,Math.PI*.5),accent);brim.position.set(0,2.48,-.31);brim.scale.set(1.25,.25,.8);root.add(brim);
+ }else if(accessory==='beanie'){
+   const beanie=new THREE.Mesh(new THREE.SphereGeometry(.45,18,12),accent);beanie.position.set(0,2.58,-.02);beanie.scale.set(1,.66,.9);root.add(beanie);addBox(root,.78,.105,.65,accent,0,2.39,-.015);
+ }
+ const leftArm=new THREE.Group();leftArm.position.set(-.43,1.62,0);root.add(leftArm);
+ const rightArm=new THREE.Group();rightArm.position.set(.43,1.62,0);root.add(rightArm);
+ for(const pivot of [leftArm,rightArm]){const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.125,.39,5,9),coat);upper.position.set(0,-.27,0);upper.castShadow=true;pivot.add(upper);addSphere(pivot,.105,skin,0,-.54,.015);addSphere(pivot,.145,coat,0,-.06,0);}
+ const leftLeg=new THREE.Group();leftLeg.position.set(-.2,.82,0);root.add(leftLeg);const rightLeg=new THREE.Group();rightLeg.position.set(.2,.82,0);root.add(rightLeg);
+ for(const p of [leftLeg,rightLeg]){const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.145,.38,5,9),pants);thigh.position.y=-.27;thigh.castShadow=true;p.add(thigh);addBox(p,.31,.16,.42,shoe,0,-.55,.08);addBox(p,.315,.045,.35,accent,0,-.64,.1);}
+ return {root,leftArm,rightArm,leftLeg,rightLeg};
+}
+
+function initThreeRunner(){
+ const a=arenas[arenaIndex];
+ if(!window.THREE){document.getElementById('threeCanvas').style.display='none';document.getElementById('gameCanvas').style.opacity='1';console.warn('Three.js tidak termuat; menggunakan mode cadangan 2D.');return false;}
+ try{
+   const cv=document.getElementById('threeCanvas');threeRenderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});threeRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));threeRenderer.setSize(cv.clientWidth||innerWidth,cv.clientHeight||innerHeight,false);threeRenderer.shadowMap.enabled=true;threeRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+   threeArenaIndex=arenaIndex;threeLastDynamic=0;threeScene=new THREE.Scene();threeScene.background=new THREE.Color(a.bg1);threeScene.fog=new THREE.Fog(a.bg1,42,125);
+   threeCamera=new THREE.PerspectiveCamera(58,(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight),.1,180);threeCamera.position.set(0,5.4,14.2);threeCamera.lookAt(0,1.15,-24);
+   threeScene.add(new THREE.HemisphereLight(0xf3fbff,0x53647a,2.8));
+   const sun=new THREE.DirectionalLight(0xffffff,3.4);sun.position.set(-7,14,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);threeScene.add(sun);
+   const ground=addBox(threeScene,80,.25,130,makeMat(arenas[arenaIndex].ground),0,-.24,-35);
+   const road=addBox(threeScene,9,.18,112,makeMat('#34475e',.82,.12),0,-.06,-35);
+   const edgeMat=makeMat(arenas[arenaIndex].accent,.5,.25);addBox(threeScene,.16,.18,112,edgeMat,-4.48,.04,-35);addBox(threeScene,.16,.18,112,edgeMat,4.48,.04,-35);
+   const lineMat=makeMat('#f7fbff',.42,.16);threeRoadMarks=[];
+   for(let z=-82;z<12;z+=7){for(const x of [-1.5,1.5])threeRoadMarks.push(addBox(threeScene,.075,.035,3.6,lineMat,x,.065,z));}
+   const railMat=makeMat(arenas[arenaIndex].accent,.38,.28);
+   addBox(threeScene,.24,.42,112,railMat,-4.58,.19,-35);
+   addBox(threeScene,.24,.42,112,railMat,4.58,.19,-35);
+   addBox(threeScene,.12,.14,112,makeMat('#f7fbff'),-4.43,.42,-35);
+   addBox(threeScene,.12,.14,112,makeMat('#f7fbff'),4.43,.42,-35);
+   threeSideProps=[];
+   // Themed science-world props: no generic forest. Each arena communicates its heat concept.
+   const sideGlow=makeMat(arenas[arenaIndex].accent,.38,.25);
+   const propMetal=makeMat('#a8c6d5',.35,.55), darkMetal=makeMat('#30465b',.45,.35);
+   for(let z=-74;z<8;z+=17){
+     for(const side of [-1,1]){
+       const x=side*6.1;
+       if(arenaIndex===0 || arenaIndex===3){
+         // Lab thermometer / calorimeter towers
+         addBox(threeScene,.72,3.1,.72,propMetal,x,1.48,z);
+         addBox(threeScene,.34,2.0,.38,sideGlow,x,1.0,z+.4);
+         addSphere(threeScene,.42,makeMat('#ef7752'),x,.35,z+.42);
+         addBox(threeScene,1.05,.16,.95,darkMetal,x,3.1,z);
+       } else if(arenaIndex===1 || arenaIndex===4){
+         // Furnace, hot pipes and expansion rails
+         addBox(threeScene,1.35,2.0,1.15,makeMat('#78434a'),x,1.0,z);
+         addBox(threeScene,.34,2.3,.34,makeMat('#ff9b48'),x,1.15,z+.65);
+         addBox(threeScene,1.7,.16,.18,sideGlow,x,2.25,z);
+         addSphere(threeScene,.3,makeMat('#ffd166'),x,2.55,z);
+       } else if(arenaIndex===2){
+         // Ice crystal columns
+         const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(1.25,0),makeMat('#a9efff',.25,.2));
+         crystal.position.set(x,1.5,z);crystal.scale.set(.8,1.8,.8);crystal.castShadow=true;threeScene.add(crystal);threeSideProps.push(crystal);
+         addBox(threeScene,1.2,.2,1.1,makeMat('#d8f8ff'),x,.15,z);
+       } else if(arenaIndex===5){
+         // Convection ducts and rising-air rings
+         addBox(threeScene,.9,2.8,.9,darkMetal,x,1.35,z);
+         for(let j=0;j<3;j++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.52+j*.14,.07,8,24),sideGlow);ring.position.set(x,1.1+j*.65,z+.5);ring.castShadow=true;threeScene.add(ring);threeSideProps.push(ring);}
+       } else {
+         // Solar / radiation panels
+         const panel=addBox(threeScene,1.9,1.35,.16,makeMat('#315c86',.3,.45),x,1.8,z);
+         panel.rotation.z=side*.22;
+         for(let j=0;j<3;j++)addBox(threeScene,.05,1.2,.03,sideGlow,x-.55+j*.55,1.8,z+.1);
+         const lamp=addSphere(threeScene,.38,makeMat('#ffd166',.3,.15),x,3.05,z);
+         threeSideProps.push(lamp);
+       }
+     }
+   }
+
+   // Large, readable themed landmarks replace generic trees and dark woodland.
+   if(arenaIndex===2){
+     for(let side of [-1,1])for(let z=-65;z<0;z+=22){
+       const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(2,0),makeMat('#b8f3ff',.22,.18));
+       crystal.position.set(side*9,2.2,z);crystal.scale.set(.8,2.2,.8);threeScene.add(crystal);
+       addSphere(threeScene,.55,makeMat('#efffff',.2,.2),side*8.3,3.5,z+.3);
+     }
+   }else if(arenaIndex===1||arenaIndex===4){
+     for(let side of [-1,1])for(let z=-65;z<0;z+=24){
+       addBox(threeScene,1.5,4.5,1.2,makeMat('#70434a'),side*9,2.2,z);
+       addCylinder(threeScene,.35,.35,3.8,makeMat('#ff9b58'),side*8.1,2.1,z+.8);
+       addSphere(threeScene,.48,makeMat('#ffd166'),side*8.1,4.25,z+.8);
+     }
+   }else if(arenaIndex===5){
+     for(let side of [-1,1])for(let z=-65;z<0;z+=22){
+       addCylinder(threeScene,.24,.24,4,makeMat('#75d9d0'),side*8.8,2,z);
+       for(let j=0;j<3;j++){const ring=new THREE.Mesh(new THREE.TorusGeometry(.65+j*.2,.07,8,24),makeMat('#b5fff0'));ring.position.set(side*8.8,1+j*.85,z);threeScene.add(ring);}
+     }
+   }else{
+     for(let side of [-1,1])for(let z=-65;z<0;z+=24){
+       addBox(threeScene,2.1,2.7,.5,makeMat('#47728c'),side*9,1.35,z);
+       addBox(threeScene,1.5,.16,.58,makeMat(arenas[arenaIndex].accent),side*9,2.8,z+.08);
+       addSphere(threeScene,.42,makeMat(arenaIndex===6?'#ffd66e':'#8ee7ed'),side*9,3.4,z+.2);
+     }
+   }
+   // Theme-specific landscape silhouettes keep the world readable without blocking the track.
+   if(arenaIndex===1 || arenaIndex===4){
+     // Heat / summer: layered desert dunes and distant rocky mesas.
+     for(let side of [-1,1]) for(let z=-82;z<8;z+=25){
+       const dune=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),makeMat(side===-1?'#d99a54':'#efbd72',.9,0));
+       dune.position.set(side*(10.5+Math.random()*1.2),-.25,z);
+       dune.scale.set(5.8,1.7,8.5);threeScene.add(dune);
+       const mesa=new THREE.Mesh(new THREE.ConeGeometry(2.4,5.5,5),makeMat('#9b6248',.95,0));
+       mesa.position.set(side*14,2.2,z-9);mesa.rotation.y=.4;threeScene.add(mesa);
+     }
+     // A small sun sits near the horizon, never directly above the runner.
+     const sunDisk=addSphere(threeScene,1.7,makeMat('#ffd27a',.35,.05),-13,7,-72,[1,1,.18]);
+     threeSideProps.push(sunDisk);
+   }else if(arenaIndex===2){
+     // Winter: snowy mountain ridges and ice mounds at the horizon.
+     for(let side of [-1,1]) for(let z=-82;z<8;z+=22){
+       const peak=new THREE.Mesh(new THREE.ConeGeometry(4.2,8.5,5),makeMat('#c9eaf7',.92,0));
+       peak.position.set(side*13,3.8,z-8);peak.rotation.z=side*.12;threeScene.add(peak);
+       const cap=new THREE.Mesh(new THREE.ConeGeometry(2.0,3.1,5),makeMat('#f4fdff',.9,0));
+       cap.position.set(side*13,7.1,z-8);cap.rotation.z=side*.12;threeScene.add(cap);
+     }
+   }else if(arenaIndex===6){
+     // Radiation: solar collector fields and visible energy-wave columns.
+     for(let side of [-1,1]) for(let z=-78;z<4;z+=22){
+       const panel=addBox(threeScene,2.8,1.65,.16,makeMat('#285d91',.28,.55),side*10,1.15,z);
+       panel.rotation.z=side*.18;
+       for(let j=0;j<4;j++)addBox(threeScene,.045,1.45,.025,makeMat('#72d8ff',.25,.35),side*10-1.0+j*.66,1.15,z+.1);
+       for(let j=0;j<3;j++){
+         const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.3,8),makeMat('#ffe68a',.22,.18));
+         beam.position.set(side*(7.2+j*.6),2.8,z+.5);threeScene.add(beam);
+       }
+     }
+   }else{
+     // Laboratory / calorimetry: clean scientific towers, visible but set back from the lanes.
+     for(let side of [-1,1])for(let z=-76;z<0;z+=26){
+       const tower=addBox(threeScene,1.25,3.4,1.1,makeMat('#477c91',.38,.3),side*11,1.55,z);
+       addBox(threeScene,.72,.12,.12,makeMat('#ffe29a'),side*11,2.55,z+.58);
+       addSphere(threeScene,.28,makeMat('#ef7752'),side*11,.35,z+.6);
+     }
+   }
+   threePlayer=build3DRunner();threePlayer.root.position.set(0,0,4.6);threeScene.add(threePlayer.root);
+   threeDynamic=new THREE.Group();threeScene.add(threeDynamic);
+   cv.style.display='block';document.getElementById('gameCanvas').style.display='block';document.getElementById('gameCanvas').style.opacity='0';
+   window.addEventListener('resize',resizeThreeRunner);return true;
+ }catch(err){console.warn('3D initialization failed; using 2D fallback',err);document.getElementById('threeCanvas').style.display='none';document.getElementById('gameCanvas').style.opacity='1';return false;}
+}
+function resizeThreeRunner(){if(!threeRenderer)return;const cv=document.getElementById('threeCanvas');threeRenderer.setSize(cv.clientWidth||innerWidth,cv.clientHeight||innerHeight,false);threeCamera.aspect=(cv.clientWidth||innerWidth)/(cv.clientHeight||innerHeight);threeCamera.updateProjectionMatrix();}
+function renderThreeRunner(t){
+ if(!threeRenderer||!threeScene)return;
+ const a=arenas[arenaIndex],phase=(game.runClock||t)/92;
+ threeScene.background.set(a.bg2);threeScene.fog.color.set(a.bg2);
+ threeRenderer.toneMapping=THREE.ACESFilmicToneMapping;threeRenderer.toneMappingExposure=1.12;
+ threeRoadMarks.forEach((m)=>{m.position.z+=game.speed*.075;if(m.position.z>10)m.position.z=-86;});
+ if(threeSideProps){threeSideProps.forEach((p)=>{if(p.position && p.position.z<5){p.position.z+=game.speed*.018;if(p.position.z>8)p.position.z=-78;}});}
+ if(threePlayer){
+   threePlayer.root.position.x=((game.x-240)/95)*2.75;
+   threePlayer.root.position.y=game.rocketActive>0?2.15+Math.sin(phase*2.0)*.10:Math.max(0,game.jump/30);
+   threePlayer.root.rotation.z=game.slide>0?-.52:Math.sin(phase*2.0)*.035;
+   const swing=Math.sin(phase*2.8)*1.22;
+   threePlayer.leftArm.rotation.x=swing;threePlayer.rightArm.rotation.x=-swing;
+   threePlayer.leftLeg.rotation.x=-swing;threePlayer.rightLeg.rotation.x=swing;threePlayer.root.rotation.x=game.slide>0?.32:Math.sin(phase*2)*.045;
+ }
+ if(t-threeLastDynamic>48){threeLastDynamic=t;while(threeDynamic.children.length){const obj=threeDynamic.children[0];threeDynamic.remove(obj);}
+ function zFromY(y){return -70+((y+80)/(H-85))*74.6;}
+
+ for(const o of game.obstacles){
+   const group=new THREE.Group(),cold=arenaIndex===2,hot=arenaIndex===1||arenaIndex===4;
+   const hazardMat=makeMat(cold?'#b9f1ff':hot?'#ff8952':'#e9b75e',.48,.18);
+   if(o.type==='train'){
+     // Oncoming thermal transport train: frontal headlamps and windshield face the runner.
+     addBox(group,2.25,1.35,2.2,makeMat('#31516c',.34,.38),0,.88,0);
+     addBox(group,1.72,.68,.18,makeMat('#8fe5ef',.22,.4),0,1.32,1.12);
+     addBox(group,2.5,.2,.32,makeMat('#e85d4f'),0,.28,1.08);
+     for(const x of [-.72,.72]){addSphere(group,.16,makeMat('#fff1a8',.18,.25),x,.72,1.18);addCylinder(group,.28,.28,.22,makeMat('#17243a'),x,.12,.45);}
+     addBox(group,1.5,.14,.4,makeMat('#24354b'),0,1.65,-.35);
+   }else if(o.type==='jump'){
+     if(cold){
+       const ice=new THREE.Mesh(new THREE.IcosahedronGeometry(.82,1),hazardMat);ice.position.y=.72;ice.scale.set(1.1,.95,.8);ice.castShadow=true;group.add(ice);
+       addBox(group,1.6,.16,1.1,makeMat('#e6fbff'),0,.1,0);
+     }else if(hot){
+       addBox(group,1.6,.95,1.0,makeMat('#8b4541'),0,.48,0);
+       for(let j=-1;j<=1;j++)addSphere(group,.18,makeMat('#ffc15b'),j*.42,1.0,.12);
+     }else{
+       addBox(group,1.55,.95,.95,hazardMat,0,.48,0);addBox(group,1.15,.12,1.02,makeMat('#fff0c5'),0,.97,0);
+     }
+   }else{
+     // SLIDE obstacle: a low crossbar across the lane. The player must swipe DOWN to duck under it.
+     const barColor=cold?'#dff8ff':hot?'#ff9b45':arenaIndex===6?'#f3d46a':'#f2c85c';
+     addBox(group,2.12,.24,.42,makeMat(barColor,.38,.24),0,1.22,.04);
+     addBox(group,2.12,.075,.46,makeMat('#27364b',.55,.18),0,1.08,.06);
+     addBox(group,.18,1.15,.42,hazardMat,-.96,.58,0);
+     addBox(group,.18,1.15,.42,hazardMat,.96,.58,0);
+     // Downward chevron on the front face identifies the required duck action.
+     const arrowMat=makeMat('#fff4c4',.35,.12);
+     const leftArrow=addBox(group,.11,.48,.09,arrowMat,-.12,.77,.29);leftArrow.rotation.z=-.48;
+     const rightArrow=addBox(group,.11,.48,.09,arrowMat,.12,.77,.29);rightArrow.rotation.z=.48;
+   }
+   group.position.set((o.lane-1)*2.75,.04,zFromY(o.y));threeDynamic.add(group);
+ }
+
+ for(const it of game.items){if(it.got)continue;const group=new THREE.Group();const z=zFromY(it.y);group.position.set((it.lane-1)*2.75,it.kind==='coin'?1.0:it.kind==='heart'?1.05:1.0,z);
+   if(it.kind==='rocket'){
+     const body=new THREE.Mesh(new THREE.CylinderGeometry(.16,.2,.95,12),makeMat('#f0f4ff'));body.rotation.z=Math.PI/2;group.add(body);
+     const nose=new THREE.Mesh(new THREE.ConeGeometry(.2,.42,12),makeMat('#ff704c'));nose.rotation.z=-Math.PI/2;nose.position.x=.66;group.add(nose);
+     const flame=new THREE.Mesh(new THREE.ConeGeometry(.14,.45,10),makeMat('#ffd166'));flame.rotation.z=Math.PI/2;flame.position.x=-.65;group.add(flame);
+   }else if(it.kind==='heart'){
+     const heart=new THREE.Group(),red=makeMat('#ff668c',.35,.08);
+     addSphere(heart,.23,red,-.13,.08,0,[1,1,.7]);addSphere(heart,.23,red,.13,.08,0,[1,1,.7]);
+     const tip=new THREE.Mesh(new THREE.ConeGeometry(.27,.38,8),red);tip.position.set(0,-.18,0);tip.rotation.z=Math.PI;heart.add(tip);group.add(heart);
+   }else{
+     const coin=new THREE.Mesh(new THREE.TorusGeometry(.28,.085,10,24),makeMat('#ffd75e',.22,.7));coin.rotation.y=Math.PI/2;group.add(coin);
+     addSphere(group,.075,makeMat('#fff2b5'),0,0,.04);
+   }
+   threeDynamic.add(group);
+ }
+ for(const q of game.gates){const g=new THREE.Group();addBox(g,2.3,1.25,.25,makeMat('#f5c96a'),0,.7,0);addBox(g,1.8,.72,.3,makeMat('#273652'),0,.72,.16);g.position.set(0,.02,zFromY(q.y));threeDynamic.add(g);}
+ // Coins in the elevated flight lane correspond to collectible simulation items.
+ for(const ac of game.airCoins){if(ac.got)continue;const coin=new THREE.Mesh(new THREE.TorusGeometry(.31,.09,8,18),makeMat('#ffe17a',.22,.65));coin.position.set((ac.lane-1)*2.75,3.65,zFromY(ac.y));coin.rotation.x=Math.PI/2;coin.rotation.y=phase*2;threeDynamic.add(coin);}
+ }
+ threeRenderer.render(threeScene,threeCamera);
+}
+function startGame(mode='initial'){
+ if(mode==='remedial'){if(practiceCoins<REMEDIAL_COIN_REQUIREMENT){note('Koin latihan belum cukup');return;}practiceCoins-=REMEDIAL_COIN_REQUIREMENT;localStorage.setItem('kalorRushPracticeCoins',String(practiceCoins));remedialGameScore=null;finalGameScore=null;updateCoinWallet();}
+ gameReview=[];Object.assign(game,{running:true,paused:false,last:0,time:600,score:0,coins:0,lives:3,chase:0,lane:1,x:240,jump:0,jumpV:0,slide:0,speed:8.2,road:0,spawn:0,elapsed:0,obstacles:[],gates:[],questionCount:0,items:[],rocketActive:0,hitCooldown:0,runClock:0,airCoins:[],airSpawn:0,gateTimer:0,mode});
+ show('game-screen');
+ // Mode gameplay mengikuti referensi video: runner 2D bergaya kartun dengan lintasan perspektif.
+ if(threeRenderer){threeRenderer.dispose();threeRenderer=null;}
+ const threeLayer=$('threeCanvas');if(threeLayer)threeLayer.style.display='none';
+ canvas.style.opacity='1';
+ $('quizModal').classList.add('hidden');$('pauseModal').classList.add('hidden');$('endModal').classList.add('hidden');
+ updateHud();if(musicOn)startMusic();requestAnimationFrame(loop)
+}
+function updateHud(){$('time').textContent=Math.max(0,Math.ceil(game.time));$('score').textContent=Math.floor(game.score);$('coins').textContent=game.coins;$('lives').textContent=game.lives;$('chaseFill').style.width=game.chase+'%'}
+function spawnThing(){
+ const r=Math.random();
+ if(r<.48){game.obstacles.push({lane:rand(0,2),y:-90,type:Math.random()<.5?'jump':'slide',hit:false})}
+ else if(r<.78){game.items.push({lane:rand(0,2),y:-60,got:false})}
+ else game.gates.push({y:-110});
+}
+function drawCharacter(x,y,t){
+ const c=selectedCharacter(),phase=t/95,run=Math.sin(phase),coat=outfit==='lab'?'#eaf7f4':outfit==='thermal'?'#e87d3b':outfit==='winter'?'#638dc5':(outfitColor||c.base);
+ const crouching=game.slide>0, flying=game.rocketActive>0;
+ ctx.save();
+ const lift=flying?112:(game.jump>0?game.jump:0);
+ ctx.translate(x,y-lift);
+ // Ground shadow shrinks while flying; gives a visible height cue.
+ ctx.fillStyle='#10243b55';ctx.beginPath();ctx.ellipse(0,flying?38:5,flying?13:24,flying?4:7,0,0,Math.PI*2);ctx.fill();
+ if(flying){
+   ctx.save();ctx.translate(0,-4);ctx.rotate(-.22);
+   ctx.fillStyle='#ef6b39';ctx.beginPath();ctx.moveTo(-8,42);ctx.lineTo(0,68+Math.sin(t/65)*5);ctx.lineTo(8,42);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#ffd46c';ctx.beginPath();ctx.moveTo(-4,43);ctx.lineTo(0,59+Math.sin(t/55)*4);ctx.lineTo(4,43);ctx.closePath();ctx.fill();
+   ctx.restore();
+ }
+ // Character leans and compresses down during a slide-under action.
+ if(crouching){ctx.translate(0,17);ctx.rotate(.16);ctx.scale(1.08,.68);}
+ else if(flying){ctx.rotate(-.20);}
+ // Alternating sagittal stride: legs swing in the forward/back (vertical) plane, not sideways.
+ ctx.lineCap='round';ctx.lineJoin='round';
+ const stride=flying?0:run;
+ const hipY=-33, strideA=stride*17, strideB=-stride*17;
+ ctx.strokeStyle=c.pants;ctx.lineWidth=13;
+ ctx.beginPath();
+ if(flying){
+   ctx.moveTo(-8,hipY);ctx.quadraticCurveTo(-20,-22,-14,-8);
+   ctx.moveTo(8,hipY);ctx.quadraticCurveTo(20,-22,14,-8);
+ }else if(crouching){
+   ctx.moveTo(-8,hipY);ctx.lineTo(-17,-17);ctx.lineTo(-22,-8);
+   ctx.moveTo(8,hipY);ctx.lineTo(15,-18);ctx.lineTo(22,-8);
+ }else{
+   ctx.moveTo(-8,hipY);ctx.quadraticCurveTo(-9+strideA*.28,-18,-9+strideA,-3);
+   ctx.moveTo(8,hipY);ctx.quadraticCurveTo(9+strideB*.28,-18,9+strideB,-3);
+ }
+ ctx.stroke();
+ // Shoes point forward toward the track horizon.
+ ctx.strokeStyle='#f8fbff';ctx.lineWidth=8;ctx.beginPath();
+ if(crouching){ctx.moveTo(-22,-8);ctx.lineTo(-30,-6);ctx.moveTo(22,-8);ctx.lineTo(30,-6);}
+ else if(flying){ctx.moveTo(-14,-8);ctx.lineTo(-22,-2);ctx.moveTo(14,-8);ctx.lineTo(22,-2);}
+ else{ctx.moveTo(-9+strideA,-3);ctx.lineTo(-14+strideA,-1);ctx.moveTo(9+strideB,-3);ctx.lineTo(14+strideB,-1);}
+ ctx.stroke();
+ // Jacket torso.
+ ctx.fillStyle=coat;ctx.beginPath();ctx.moveTo(-17,-74);ctx.quadraticCurveTo(0,-82,17,-74);ctx.lineTo(20,-36);ctx.quadraticCurveTo(0,-28,-20,-36);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#ffffff70';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-71);ctx.lineTo(0,-35);ctx.stroke();
+ // Arms pump opposite to legs while running; fold in for crouch; extend for flight.
+ ctx.strokeStyle=coat;ctx.lineWidth=10;ctx.beginPath();
+ if(crouching){
+   ctx.moveTo(-14,-65);ctx.lineTo(-23,-49);ctx.lineTo(-12,-42);
+   ctx.moveTo(14,-65);ctx.lineTo(23,-49);ctx.lineTo(12,-42);
+ }else if(flying){
+   ctx.moveTo(-14,-67);ctx.lineTo(-27,-79);ctx.lineTo(-35,-87);
+   ctx.moveTo(14,-67);ctx.lineTo(27,-79);ctx.lineTo(35,-87);
+ }else{
+   ctx.moveTo(-14,-67);ctx.lineTo(-17-run*10,-51);ctx.lineTo(-17-run*16,-38);
+   ctx.moveTo(14,-67);ctx.lineTo(17+run*10,-51);ctx.lineTo(17+run*16,-38);
+ }
+ ctx.stroke();
+ // Head and hair / cap from behind.
+ ctx.fillStyle=c.skin;ctx.beginPath();ctx.ellipse(0,-98,19,22,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=c.hair;ctx.beginPath();ctx.arc(0,-105,20,Math.PI,Math.PI*2);ctx.lineTo(19,-94);ctx.quadraticCurveTo(0,-86,-19,-94);ctx.closePath();ctx.fill();
+ if(c.style==='ponytail'||c.style==='long'){ctx.fillStyle=c.hair;ctx.beginPath();ctx.moveTo(11,-103);ctx.quadraticCurveTo(34,-94,27+Math.sin(phase)*3,-63);ctx.quadraticCurveTo(18,-65,13,-81);ctx.closePath();ctx.fill();ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(17,-91,4,0,7);ctx.fill();}
+ if(accessory==='cap'){ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,-111,20,Math.PI,Math.PI*2);ctx.lineTo(19,-101);ctx.quadraticCurveTo(0,-94,-19,-101);ctx.fill();ctx.fillStyle='#ffffffbb';ctx.fillRect(-8,-99,16,3);}
+ if(accessory==='beanie'){ctx.fillStyle=c.accent;ctx.beginPath();ctx.arc(0,-108,20,Math.PI,Math.PI*2);ctx.lineTo(20,-98);ctx.lineTo(-20,-98);ctx.fill();}
+ ctx.restore();
+ if(crouching){
+   ctx.save();ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('MERUNDUK',x,y-104);ctx.restore();
+ }
+ if(flying){
+   ctx.save();ctx.fillStyle='#fff7d6';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('TERBANG!',x,y-225);ctx.restore();
+ }
+}
+function drawScene(t){
+ const a=arenas[arenaIndex],hot=arenaIndex===1||arenaIndex===4,cold=arenaIndex===2,rad=arenaIndex===6;
+ // Bright, readable sky and ground; the chosen arena controls the complete scenery palette.
+ const sky=ctx.createLinearGradient(0,0,0,H);
+ if(hot){sky.addColorStop(0,'#f9d99b');sky.addColorStop(.58,'#f4c47e');sky.addColorStop(1,'#e7ad70');}
+ else if(cold){sky.addColorStop(0,'#e9f8ff');sky.addColorStop(.6,'#c5e8f4');sky.addColorStop(1,'#a9d7e8');}
+ else if(rad){sky.addColorStop(0,'#e7e4ff');sky.addColorStop(.6,'#c5c9e9');sky.addColorStop(1,'#9da9cb');}
+ else{sky.addColorStop(0,'#eaf7f7');sky.addColorStop(.58,'#d5ecec');sky.addColorStop(1,'#b8d9dc');}
+ ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+
+ // Distant horizon and arena-specific landmarks.
+ ctx.save();
+ if(hot){
+   ctx.fillStyle='#d99554';ctx.beginPath();ctx.moveTo(0,285);ctx.quadraticCurveTo(75,215,150,280);ctx.quadraticCurveTo(250,205,330,270);ctx.quadraticCurveTo(405,220,480,278);ctx.lineTo(480,420);ctx.lineTo(0,420);ctx.fill();
+   ctx.fillStyle='#ffe49a';ctx.beginPath();ctx.arc(390,120,48,0,Math.PI*2);ctx.fill();
+ }else if(cold){
+   ctx.fillStyle='#ffffff';for(let x=-20;x<520;x+=115){ctx.beginPath();ctx.moveTo(x,330);ctx.lineTo(x+52,210+(x%3)*5);ctx.lineTo(x+110,330);ctx.fill();}
+   ctx.fillStyle='#b5dce9';ctx.fillRect(0,320,480,90);
+ }else if(rad){
+   ctx.fillStyle='#f5d57b';ctx.beginPath();ctx.arc(390,128,42,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#f4c75e';ctx.lineWidth=5;for(let k=0;k<12;k++){let an=k*Math.PI/6;ctx.beginPath();ctx.moveTo(390+Math.cos(an)*52,128+Math.sin(an)*52);ctx.lineTo(390+Math.cos(an)*67,128+Math.sin(an)*67);ctx.stroke();}
+ }else{
+   ctx.fillStyle='#b6d7d5';ctx.beginPath();ctx.moveTo(0,320);ctx.quadraticCurveTo(100,245,200,315);ctx.quadraticCurveTo(340,240,480,310);ctx.lineTo(480,420);ctx.lineTo(0,420);ctx.fill();
+ }
+ ctx.restore();
+
+ // Three-lane track: light surface, clear borders, dashed lane dividers converging at the horizon.
+ ctx.fillStyle='#f8fcfc';ctx.beginPath();ctx.moveTo(168,0);ctx.lineTo(312,0);ctx.lineTo(465,H);ctx.lineTo(15,H);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#e8f1f2';ctx.beginPath();ctx.moveTo(168,0);ctx.lineTo(180,0);ctx.lineTo(52,H);ctx.lineTo(15,H);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#e8f1f2';ctx.beginPath();ctx.moveTo(300,0);ctx.lineTo(312,0);ctx.lineTo(465,H);ctx.lineTo(428,H);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#91b9c2';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(168,0);ctx.lineTo(15,H);ctx.moveTo(312,0);ctx.lineTo(465,H);ctx.stroke();
+ ctx.strokeStyle='#a9c8ce';ctx.lineWidth=2.5;ctx.setLineDash([17,20]);ctx.lineDashOffset=-game.road*1.3;
+ [216,264].forEach(topX=>{const bottomX=topX===216?165:315;ctx.beginPath();ctx.moveTo(topX,0);ctx.lineTo(bottomX,H);ctx.stroke();});ctx.setLineDash([]);
+
+ // Small lane markers make forward motion visible without cluttering the play field.
+ for(let i=0;i<10;i++){let y=((i*105+game.road*2.2)%900)-40;let p=y/H;let w=2+p*2;ctx.fillStyle='#c6d9dc';ctx.fillRect(239-w/2,y,w,7+p*8);}
+
+ // Side scenery scrolls toward the player and is specific to the selected learning world.
+ const offset=(game.road*1.2)%190;
+ for(let i=0;i<6;i++){
+   const y=((i*190+offset)-80);
+   for(const side of [-1,1]){
+     const x=side<0?34:446;
+     ctx.save();ctx.translate(x,y);
+     if(hot){
+       ctx.fillStyle='#4f9b69';ctx.fillRect(-4,-3,8,40);
+       ctx.fillStyle='#65ad78';ctx.beginPath();ctx.ellipse(-10,9,9,16,-.3,0,7);ctx.ellipse(10,18,8,14,.3,0,7);ctx.fill();
+       ctx.fillStyle='#d6a16b';ctx.beginPath();ctx.ellipse(0,39,18,6,0,0,7);ctx.fill();
+     }else if(cold){
+       ctx.fillStyle='#4d8c9b';ctx.beginPath();ctx.moveTo(0,-28);ctx.lineTo(-22,12);ctx.lineTo(-10,9);ctx.lineTo(-27,32);ctx.lineTo(27,32);ctx.lineTo(10,9);ctx.lineTo(22,12);ctx.closePath();ctx.fill();
+       ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(0,-28);ctx.lineTo(-9,-11);ctx.lineTo(9,-11);ctx.fill();
+     }else if(rad){
+       ctx.fillStyle='#667c9d';ctx.fillRect(-15,-18,30,45);ctx.fillStyle='#f6d36f';ctx.fillRect(-10,-12,20,8);
+       ctx.strokeStyle='#e6a95e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,4,10,0,Math.PI*2);ctx.stroke();
+     }else if(arenaIndex===3||arenaIndex===0){
+       ctx.fillStyle='#7daeb2';ctx.fillRect(-13,-20,26,42);ctx.fillStyle='#e9fbf6';ctx.fillRect(-9,-14,18,28);
+       ctx.fillStyle='#66b7c2';ctx.beginPath();ctx.moveTo(-9,2);ctx.lineTo(9,2);ctx.lineTo(9,14);ctx.lineTo(-9,14);ctx.fill();
+       ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-17,24);ctx.lineTo(17,24);ctx.stroke();
+     }else{
+       ctx.fillStyle='#9c8b72';ctx.fillRect(-4,-25,8,52);ctx.fillStyle='#e7b36c';ctx.beginPath();ctx.arc(0,-23,10,0,7);ctx.fill();
+     }
+     ctx.restore();
+   }
+ }
+
+
+ // Obstacles approach from the horizon. Their shape tells students whether to jump or duck.
+ game.obstacles.forEach(o=>{
+   const p=Math.max(.18,Math.min(1.12,(o.y+90)/(H+30))),x=240+(lanes[o.lane]-240)*(.42+.58*p),s=.48+.62*p;
+   ctx.save();ctx.translate(x,o.y);ctx.scale(s,s);
+   if(o.type==='train'){
+     ctx.fillStyle='#38516a';ctx.beginPath();ctx.roundRect(-42,-35,84,70,12);ctx.fill();
+     ctx.fillStyle='#a8e7f0';ctx.fillRect(-28,-23,56,23);ctx.fillStyle='#e95d4f';ctx.fillRect(-38,10,76,12);
+     ctx.fillStyle='#fff1a8';ctx.beginPath();ctx.arc(-27,24,6,0,7);ctx.arc(27,24,6,0,7);ctx.fill();
+     ctx.fillStyle='#fff';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('KERETA • HINDARI',0,4);
+   }else if(o.type==='jump'){
+     ctx.fillStyle=cold?'#8bd9ee':hot?'#d97845':rad?'#b68d48':'#68aab5';
+     ctx.beginPath();ctx.roundRect(-30,-24,60,48,10);ctx.fill();
+     ctx.fillStyle='#ffffff';ctx.font='bold 10px system-ui';ctx.textAlign='center';
+     ctx.fillText(cold?'BALOK ES':hot?'BATU PANAS':rad?'LIMBAH':'RINTANGAN',0,-2);
+     ctx.fillStyle='#fff4b8';ctx.font='bold 13px system-ui';ctx.fillText('↑ LOMPAT',0,15);
+   }else{
+     ctx.fillStyle='#344b62';ctx.fillRect(-37,-34,8,55);ctx.fillRect(29,-34,8,55);
+     ctx.fillStyle=hot?'#e87543':cold?'#8bd9ee':'#e8b94f';ctx.fillRect(-43,-36,86,13);
+     ctx.save();ctx.beginPath();ctx.rect(-43,-36,86,13);ctx.clip();ctx.strokeStyle='#fff4d5';ctx.lineWidth=5;
+     for(let z=-55;z<60;z+=17){ctx.beginPath();ctx.moveTo(z,-38);ctx.lineTo(z+12,-20);ctx.stroke();}ctx.restore();
+     ctx.fillStyle='#26384e';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('↓ MERUNDUK',0,-45);
+   }
+   ctx.restore();
+ });
+
+ // Airborne coin trail: appears only during rocket flight, visibly above the road.
+ if(game.rocketActive>0){
+   game.airCoins.forEach(ac=>{
+     if(ac.got)return;
+     const p=Math.max(.2,Math.min(1.1,(ac.y+70)/(H+30))),x=240+(lanes[ac.lane]-240)*(.42+.58*p);
+     ctx.save();ctx.translate(x,ac.y-82);ctx.scale(.9+.2*p,.9+.2*p);
+     ctx.shadowColor='#ffe36a';ctx.shadowBlur=16;ctx.fillStyle='#ffcf3f';
+     ctx.beginPath();ctx.ellipse(0,0,13,18,0,0,Math.PI*2);ctx.fill();
+     ctx.shadowBlur=0;ctx.strokeStyle='#fff5bd';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,7,12,0,0,Math.PI*2);ctx.stroke();
+     ctx.restore();
+   });
+ }
+ // Coins and scarce heart pickups are large, bright and visibly collectible.
+ game.items.forEach(o=>{
+   if(o.got)return;
+   const p=Math.max(.2,Math.min(1.1,(o.y+70)/(H+30))),x=240+(lanes[o.lane]-240)*(.42+.58*p),s=.55+.58*p;
+   ctx.save();ctx.translate(x,o.y);ctx.scale(s,s);
+   if(o.kind==='heart'){
+     ctx.shadowColor='#ff5c86';ctx.shadowBlur=13;ctx.fillStyle='#f04475';ctx.font='bold 31px system-ui';ctx.textAlign='center';ctx.fillText('♥',0,11);
+     ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 9px system-ui';ctx.fillText('+1 NYAWA',0,24);
+   }else if(o.kind==='rocket'){
+     ctx.font='27px system-ui';ctx.textAlign='center';ctx.fillText('🚀',0,9);
+   }else{
+     ctx.shadowColor='#f3b72e';ctx.shadowBlur=12;ctx.fillStyle='#f8bd35';ctx.beginPath();ctx.ellipse(0,0,12,16,0,0,7);ctx.fill();
+     ctx.shadowBlur=0;ctx.strokeStyle='#fff0a3';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(0,0,7,11,0,0,7);ctx.stroke();
+   }
+   ctx.restore();
+ });
+
+ game.gates.forEach(q=>{
+   const p=Math.max(.2,Math.min(1,(q.y+80)/(H+20))),s=.55+.45*p;
+   ctx.save();ctx.translate(240,q.y);ctx.scale(s,s);
+   ctx.fillStyle='#334d68';ctx.beginPath();ctx.roundRect(-43,-17,86,34,9);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('🧠 KUIS',0,5);
+   ctx.restore();
+ });
+
+ // Runner remains centered near the bottom, matching the reference game's compact chibi scale.
+ drawCharacter(game.x,H-112-game.jump,t);
+ ctx.fillStyle='#ffffffd9';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(a.name.toUpperCase(),W/2,92);
+ if(game.rocketActive>0){ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.fillText('MODE ROKET • KOIN UDARA',W/2,118);}
+}
+function updateGame(dt){
+ const k=dt/16.67;game.time-=dt/1000;game.runClock+=dt;game.elapsed=game.runClock/1000;
+ game.hitCooldown=Math.max(0,game.hitCooldown-dt);game.rocketActive=Math.max(0,game.rocketActive-dt/1000);
+ // Speed and obstacle density rise progressively so the run becomes more challenging over time.
+ game.speed=Math.min(9.0,5.2+game.elapsed*.035+Math.max(0,game.score-500)/18000);
+ game.road=(game.road+game.speed*k)%100;game.score+=.12*k;
+ game.x+=(lanes[game.lane]-game.x)*Math.min(1,.25*k);
+ if(game.jump>0||game.jumpV>0){game.jump+=game.jumpV*k;game.jumpV-=.9*k;if(game.jump<=0){game.jump=0;game.jumpV=0}}
+ if(game.slide>0)game.slide-=k;
+ if(game.rocketActive>0){game.airSpawn+=dt;if(game.airSpawn>620){game.airSpawn=0;game.airCoins.push({lane:rand(0,2),y:-55,got:false});}}
+ for(let i=game.airCoins.length-1;i>=0;i--){const ac=game.airCoins[i];ac.y+=game.speed*k*1.25;if(!ac.got&&ac.lane===game.lane&&ac.y>H-205&&ac.y<H-125){ac.got=true;game.coins++;game.score+=55;note('🚀 Koin udara terkumpul! +55 skor');}if(ac.y>H+20)game.airCoins.splice(i,1);}
+ game.spawn+=k;
+ const spawnInterval=Math.max(76,116-game.elapsed*.16);
+ if(game.spawn>spawnInterval){
+   game.spawn=0;const r=Math.random(),trainChance=game.elapsed>28?.055:0;
+   if(r<trainChance){game.obstacles.push({lane:rand(0,2),y:-105,type:'train',hit:false});}
+   else if(r<trainChance+.40){const types=['jump','slide'];game.obstacles.push({lane:rand(0,2),y:-90,type:types[rand(0,1)],hit:false});}
+   else if(r<.91){game.items.push({lane:rand(0,2),y:-85,got:false,kind:'coin'});}
+   else if(r<.96){game.items.push({lane:rand(0,2),y:-85,got:false,kind:'heart'});}
+   else{game.items.push({lane:rand(0,2),y:-85,got:false,kind:'rocket'});}
+ }
+ // A quiz gate appears at regular intervals; the quiz pauses the run but never freezes its progress permanently.
+ game.gateTimer+=dt;
+ if(game.questionCount+game.gates.length<20 && game.gates.length===0 && game.gateTimer>=12500){
+   game.gateTimer=0;game.gates.push({y:-100});
+ }
+ for(let i=game.obstacles.length-1;i>=0;i--){
+   let o=game.obstacles[i];o.y+=game.speed*k;
+   if(!o.hit&&o.lane===game.lane&&o.y>H-185&&o.y<H-105){
+     let safe=(o.type==='jump'&&game.jump>30)||(o.type==='slide'&&game.slide>0);
+     if(o.type==='train'){
+       o.hit=true;game.lives=0;updateHud();note('🚆 TERTABRAK KERETA! GAME OVER');endGame();return;
+     }
+     if(!safe&&game.hitCooldown<=0&&game.rocketActive<=0){
+       o.hit=true;game.lives=Math.max(0,game.lives-1);game.hitCooldown=1900;note('Terkena rintangan! −1 nyawa');
+       if(game.lives<=0){updateHud();endGame();return;}
+     }
+   }
+   if(o.y>H+50)game.obstacles.splice(i,1);
+ }
+ for(let i=game.items.length-1;i>=0;i--){
+   let it=game.items[i];it.y+=game.speed*k;
+   if(!it.got&&it.lane===game.lane&&it.y>H-205&&it.y<H-125){
+     it.got=true;
+     if(it.kind==='heart'){game.lives=Math.min(3,game.lives+1);game.score+=20;note('❤️ +1 NYAWA!');}
+     else if(it.kind==='rocket'){game.rocketActive=8.5;game.score+=50;note('🚀 ROKET AKTIF! AMBIL KOIN UDARA!');}
+     else{game.coins++;game.score+=35;note('+1 KOIN • +35 SKOR');}
+   }
+   if(it.y>H+30)game.items.splice(i,1);
+ }
+ for(let i=game.gates.length-1;i>=0;i--){let q=game.gates[i];q.y+=game.speed*k;if(!q.used&&q.y>H-190&&q.y<H-135){q.used=true;openGateQuestion();return}if(q.y>H+50)game.gates.splice(i,1)}
+ if(game.questionCount>=20&&game.gates.length===0)endGame();
+ updateHud();
+}
+
+function loop(t){if(!game.running)return;if(!game.last)game.last=t;let dt=Math.min(40,t-game.last);game.last=t;updateGame(dt);if(game.running){drawScene(t);requestAnimationFrame(loop)}}
+function endGame(){if(!game.running&&$('endModal').classList.contains('hidden')===false)return;game.running=false;stopMusic();const thisScore=Math.floor(game.score);
+ const correctCount=gameReview.filter(x=>x.ok).length,wrongCount=gameReview.length-correctCount;
+ const record={name:username,class:studentClass,character:selectedCharacter().name,arena:arenas[arenaIndex].name,mode:game.mode,score:thisScore,answered:game.questionCount,correct:correctCount,wrong:wrongCount,coins:game.coins,lives:game.lives,date:new Date().toISOString()};
+ resultHistory.push(record);try{localStorage.setItem('kalorRushResultHistory',JSON.stringify(resultHistory));}catch(e){}
+ $('exportResult').onclick=exportTeacherCSV;if(game.mode==='initial'){initialGameScore=thisScore;}else{remedialGameScore=thisScore;finalGameScore=Math.round((initialGameScore+remedialGameScore)/2);}const review=gameReview.map((r,i)=>`<div class="feedback"><b>${i+1}. ${r.ok?'Benar':'Belum tepat'} • ${r.level}</b><p>${r.q}</p><p><b>Pembahasan:</b> ${r.ex}</p></div>`).join('');$('gameReview').innerHTML=`<h3 style="color:var(--gold)">Ulasan jawaban permainan</h3>${review||'<p>Belum ada soal yang dijawab.</p>'}`;$('endTitle').textContent=game.mode==='initial'?'Percobaan awal selesai!':'Remedial selesai!';let summary=`<b>${username}</b>, percobaan ${game.mode==='initial'?'awal':'remedial'} kamu di arena <b>${arenas[arenaIndex].name}</b> selesai.<br>Skor percobaan ini: <b>${thisScore}</b> • Soal terjawab: <b>${game.questionCount}/20</b> • Koin lintasan: <b>${game.coins}</b>.`;if(game.mode==='initial'){summary+=`<br><br>Skor awal tersimpan. Kumpulkan ${REMEDIAL_COIN_REQUIREMENT} koin dari latihan untuk membuka remedial.`;}else{summary+=`<br><br>Skor awal: <b>${initialGameScore}</b><br>Skor remedial: <b>${remedialGameScore}</b><br><b>Nilai akhir = (skor awal + skor remedial) ÷ 2 = ${finalGameScore}</b>.`;} $('endSummary').innerHTML=summary;$('again').textContent=game.mode==='initial'?'KEMBALI KE MENU':'ULANGI REMEDIAL';$('again').onclick=()=>{if(game.mode==='initial'){show('menu');updateCoinWallet()}else startGame('remedial')};$('endModal').classList.remove('hidden')}
+function move(dir){if(!game.running)return;if(dir==='left')game.lane=Math.max(0,game.lane-1);if(dir==='right')game.lane=Math.min(2,game.lane+1);if(dir==='up'&&game.jump===0&&game.jumpV===0)game.jumpV=15;if(dir==='down')game.slide=42}
+function pauseGame(){game.running=false;game.paused=true;stopMusic();$('pauseModal').classList.remove('hidden')}
+function resumeGame(){$('pauseModal').classList.add('hidden');game.running=true;game.paused=false;game.last=performance.now();if(musicOn)startMusic();requestAnimationFrame(loop)}
+// Touch swipe controls: no need to tap small direction buttons.
+let touchStart=null;canvas.addEventListener('pointerdown',e=>{touchStart={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture?.(e.pointerId)});
+canvas.addEventListener('pointerup',e=>{if(!touchStart)return;let dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;touchStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');else move(dy<0?'up':'down')});
+window.addEventListener('keydown',e=>{let m={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',ArrowDown:'down',s:'down'};if(m[e.key]){e.preventDefault();move(m[e.key])}if(e.key==='Escape'&&game.running)pauseGame()});
+$('enter').onclick=enterGameMenu;$('play').onclick=()=>{renderArenaSelect();show('arenaSelect');window.scrollTo(0,0)};$('backToMenu').onclick=()=>show('menu');$('launchAdventure').onclick=()=>{if(!$('launchAdventure').disabled)startGame('initial')};$('remedial').onclick=()=>startGame('remedial');$('materials').onclick=()=>show('materialsScreen');if($('examples'))$('examples').onclick=()=>show('examplesScreen');$('practice').onclick=openPractice;$('edit').onclick=()=>{renderSetup();show('setup')};
+$('musicToggle').onclick=toggleMusic;$('musicGame').onclick=toggleMusic;$('pause').onclick=pauseGame;$('resume').onclick=resumeGame;$('quit').onclick=()=>{game.running=false;stopMusic();$('pauseModal').classList.add('hidden');show('menu')};
+$('again').onclick=startGame;$('homeFromEnd').onclick=()=>{$('endModal').classList.add('hidden');show('menu')};
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('menu'));
+$('username').addEventListener('input',()=> $('username').setCustomValidity(''));
+$('studentClass').addEventListener('input',()=> $('studentClass').setCustomValidity(''));
+renderSetup();renderLessons();updateCoinWallet();updateMusicButtons();
+</script></body></html>
